@@ -67,7 +67,7 @@ const ACCEPT = {
   "application/x-rar-compressed": [".rar"],
 };
 
-const MAX_SIZE = 10 * 1024 * 1024;
+const MAX_SIZE = 4.5 * 1024 * 1024;
 
 export function formatSize(size: number): string {
   if (size >= 1024 * 1024) {
@@ -113,7 +113,7 @@ export function fileBadgeClass(extension: string): string {
 
 function rejectionMessage(code: string | undefined): string {
   if (code === "file-too-large") {
-    return "Ukuran file terlalu besar! Maksimal 10 MB.";
+    return "Ukuran file terlalu besar! Maksimal 4,5 MB.";
   }
   if (code === "file-invalid-type") {
     return "Format file tidak didukung. Gunakan PDF, DOCX, XLSX, CSV, ZIP, atau RAR.";
@@ -387,7 +387,7 @@ export function FileDropzone({
                       : "Tarik file ke sini, atau klik untuk memilih"}
                   </p>
                   <p className="text-[11px] font-medium text-[#94A3B8]">
-                    {hint ?? "PDF, DOCX, XLSX, CSV, ZIP, RAR · maks 10 MB"}
+                    {hint ?? "PDF, DOCX, XLSX, CSV, ZIP, RAR · maks 4,5 MB"}
                   </p>
                 </div>
               )}
