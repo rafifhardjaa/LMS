@@ -22,7 +22,7 @@ import {
 } from "../db/storage-schema";
 import { handleError } from "../utils/response";
 
-const FILE_SIZE_LIMIT = 10 * 1024 * 1024;
+const FILE_SIZE_LIMIT = 4.5 * 1024 * 1024;
 
 const ACCEPTED_MIME = new Set([
   "application/pdf",
@@ -117,7 +117,7 @@ export const uploadsRoute = new Elysia({ prefix: "/api/v1/uploads" })
         if (file.size > FILE_SIZE_LIMIT) {
           return status(400, {
             success: false,
-            message: "Ukuran file terlalu besar! Maksimal 10 MB.",
+            message: "Ukuran file terlalu besar! Maksimal 4,5 MB.",
           });
         }
 
@@ -157,7 +157,7 @@ export const uploadsRoute = new Elysia({ prefix: "/api/v1/uploads" })
         tags: ["Uploads"],
         summary: "Upload file",
         description:
-          "Menerima multipart/form-data. Maksimal ukuran file 10 MB. Mengembalikan URL file yang dapat diakses.",
+          "Menerima multipart/form-data. Maksimal ukuran file 4,5 MB. Mengembalikan URL file yang dapat diakses.",
         security: [{ BearerAuth: [] }],
       },
       body: t.Object({
@@ -199,7 +199,7 @@ export const uploadsRoute = new Elysia({ prefix: "/api/v1/uploads" })
         if (file.size > FILE_SIZE_LIMIT) {
           return status(400, {
             success: false,
-            message: "Ukuran file terlalu besar! Maksimal 10 MB.",
+            message: "Ukuran file terlalu besar! Maksimal 4,5 MB.",
           });
         }
 
@@ -394,7 +394,7 @@ export const uploadsRoute = new Elysia({ prefix: "/api/v1/uploads" })
         tags: ["Uploads"],
         summary: "Upload file ke penyimpanan slot pertemuan",
         description:
-          "Menerima multipart/form-data (file, meetingId, submissionId opsional). Maksimal 10 MB, format PDF/DOCX/XLSX/CSV/ZIP/RAR.",
+          "Menerima multipart/form-data (file, meetingId, submissionId opsional). Maksimal 4,5 MB, format PDF/DOCX/XLSX/CSV/ZIP/RAR.",
         security: [{ BearerAuth: [] }],
       },
       params: t.Object({ slot: t.String() }),
