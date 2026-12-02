@@ -30,6 +30,7 @@ import { assignmentsRoute } from "./routes/assignments-route";
 import { studentCourseRoute } from "./routes/student-course-route";
 import { chatRoute } from "./routes/chat-route";
 import { chatWsRoute } from "./routes/chat-ws-route";
+import { healthRoute } from "./routes/health-route";
 
 const documentation = {
   info: {
@@ -149,6 +150,11 @@ const allowedOrigins = [
   ),
 ];
 
+const jwtSecret = process.env.JWT_SECRET?.trim();
+if (!jwtSecret) {
+  throw new Error("JWT_SECRET wajib diisi di environment.");
+}
+
 const app = new Elysia()
   .use(cors({ origin: allowedOrigins }))
   .use(swagger({ path: "/docs", documentation }))
@@ -156,7 +162,7 @@ const app = new Elysia()
   .use(
     jwt({
       name: "jwt",
-      secret: process.env.JWT_SECRET!,
+      secret: jwtSecret,
     })
   )
   .onError(({ error, request }) => {
@@ -171,6 +177,7 @@ const app = new Elysia()
       security: [],
     },
   })
+  .use(healthRoute)
   .use(usersRoute)
   .use(authRoute)
   .use(adminUsersRoute)
