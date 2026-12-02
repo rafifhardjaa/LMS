@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { chatApi } from "@/lib/api/client";
 import type { ChatMessageDto } from "@/lib/api/types";
+import { toWsBase } from "@/lib/config/url";
 
 export type ChatSocketStatus = "connecting" | "open" | "closed";
 
@@ -25,14 +26,10 @@ export type ChatSocketEvent =
   | { type: "pong" };
 
 function websocketUrl(ticket: string) {
-  const raw =
-    process.env.NEXT_PUBLIC_WS_URL ??
-    process.env.NEXT_PUBLIC_API_URL ??
-    "http://localhost:3000";
-  const base = raw
-    .trim()
-    .replace(/\/+$/, "")
-    .replace(/^http/i, "ws");
+  const base = toWsBase(
+    process.env.NEXT_PUBLIC_WS_URL ?? process.env.NEXT_PUBLIC_API_URL,
+    "http://localhost:3000"
+  );
   return `${base}/api/v1/chat/ws?ticket=${encodeURIComponent(ticket)}`;
 }
 
