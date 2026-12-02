@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -12,7 +12,6 @@ import {
   ChevronRight,
   GraduationCap,
   LifeBuoy,
-  Sparkles,
 } from "lucide-react";
 import {
   FadeIn,
@@ -186,32 +185,15 @@ function HeroMarquee() {
 
 export function Hero() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
   const slide = HERO_SLIDES[index];
 
   const goTo = (next: number) =>
     setIndex((next + HERO_SLIDES.length) % HERO_SLIDES.length);
 
-  useEffect(() => {
-    if (paused || reduceMotion) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % HERO_SLIDES.length);
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [paused, reduceMotion]);
-
   return (
     <section
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#071f1c] text-white"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-          setPaused(false);
-        }
-      }}
       onKeyDown={(event) => {
         if (event.key === "ArrowRight") goTo(index + 1);
         if (event.key === "ArrowLeft") goTo(index - 1);
@@ -228,15 +210,18 @@ export function Hero() {
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -14 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -14 }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
+              }
               className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12"
             >
               <div className="lg:col-span-6">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5eead4]">
-                  <Sparkles className="size-3.5" />
+                <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5eead4]">
                   {slide.eyebrow}
                 </span>
                 <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[44px]">
