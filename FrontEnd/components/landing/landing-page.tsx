@@ -12,9 +12,7 @@ import {
   ModulesShowcase,
   Roles,
   Services,
-  Stats,
   Steps,
-  TrustStrip,
 } from "./landing-content";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -27,13 +25,11 @@ export function LandingPage() {
     <div
       id="top"
       style={{ fontFamily: plusJakartaSans.style.fontFamily }}
-      className="min-h-screen bg-[#f7f9fd] text-slate-800 antialiased"
+      className="min-h-screen bg-[#f5faf8] text-[#0b2b27] antialiased"
     >
       <LandingNav />
       <main>
         <Hero />
-        <TrustStrip />
-        <Stats />
         <Services />
         <Highlights />
         <Roles />
