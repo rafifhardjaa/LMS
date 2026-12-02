@@ -3,14 +3,12 @@ import {
   BookOpen,
   CalendarDays,
   ClipboardCheck,
-  Database,
   FileText,
   GraduationCap,
   LifeBuoy,
   MessageSquare,
   ShieldCheck,
   Users,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,6 +16,7 @@ export type LandingService = {
   icon: LucideIcon;
   title: string;
   description: string;
+  featured?: boolean;
 };
 
 export const SERVICES: LandingService[] = [
@@ -26,12 +25,14 @@ export const SERVICES: LandingService[] = [
     title: "Kelas & Jadwal",
     description:
       "Atur rombel, jadwal pelajaran, dan penugasan guru tanpa bentrok.",
+    featured: true,
   },
   {
     icon: BookOpen,
     title: "Materi & Tugas",
     description:
       "Bagikan materi, tugas, dan kuis; siswa mengumpulkan langsung dari portal.",
+    featured: true,
   },
   {
     icon: ClipboardCheck,
@@ -73,6 +74,7 @@ export const SERVICES: LandingService[] = [
 
 export type LandingRole = {
   key: "admin" | "guru" | "siswa";
+  accent: "mint" | "amber" | "coral";
   name: string;
   description: string;
   icon: LucideIcon;
@@ -82,6 +84,7 @@ export type LandingRole = {
 export const ROLES: LandingRole[] = [
   {
     key: "admin",
+    accent: "mint",
     name: "Admin Sekolah",
     description: "Pusat kendali data akademik dan operasional sekolah.",
     icon: ShieldCheck,
@@ -89,6 +92,7 @@ export const ROLES: LandingRole[] = [
   },
   {
     key: "guru",
+    accent: "amber",
     name: "Guru",
     description: "Kelola pembelajaran dan nilai siswa dengan mudah.",
     icon: BookOpen,
@@ -96,6 +100,7 @@ export const ROLES: LandingRole[] = [
   },
   {
     key: "siswa",
+    accent: "coral",
     name: "Siswa",
     description: "Akses jadwal, materi, tugas, dan nilai dalam satu tempat.",
     icon: GraduationCap,
@@ -107,6 +112,7 @@ export type LandingModule = {
   title: string;
   category: string;
   image: string;
+  featured?: boolean;
 };
 
 export const MODULES: LandingModule[] = [
@@ -114,6 +120,7 @@ export const MODULES: LandingModule[] = [
     title: "Algoritma & Big-O",
     category: "Informatika",
     image: "/modules/algo-big-o.jpg",
+    featured: true,
   },
   {
     title: "AI & Machine Learning",
@@ -167,25 +174,6 @@ export const STEPS: LandingStep[] = [
     description:
       "Kumpulkan tugas, ikuti presensi, dan lihat rekap nilai kapan saja.",
   },
-];
-
-export const STATS = [
-  { value: "2.396", label: "Pengguna terdaftar" },
-  { value: "235", label: "Guru" },
-  { value: "2.160", label: "Siswa" },
-  { value: "9", label: "Jurusan" },
-];
-
-export type LandingTrustItem = {
-  icon: LucideIcon;
-  label: string;
-};
-
-export const TRUST_ITEMS: LandingTrustItem[] = [
-  { icon: ShieldCheck, label: "SSO aman" },
-  { icon: GraduationCap, label: "Kurikulum Merdeka" },
-  { icon: Database, label: "Terintegrasi Dapodik" },
-  { icon: Zap, label: "Realtime" },
 ];
 
 export type LandingHeroSlide = {
@@ -337,13 +325,13 @@ export const FAQ: LandingFaq[] = [
 ];
 
 export const PRIMARY_CTA =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-200/70 transition hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2";
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-[#f0a92e] px-5 py-3 text-sm font-bold text-[#1a1204] shadow-lg shadow-[#f5b74e]/30 transition hover:bg-[#ffca64] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0a92e] focus-visible:ring-offset-2";
 
 export const SECONDARY_CTA =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600";
+  "inline-flex items-center justify-center gap-2 rounded-xl border border-[#0d9488]/30 bg-white px-5 py-3 text-sm font-bold text-[#0f766e] transition hover:border-[#0d9488] hover:bg-[#ecfdf9]";
 
 export const NAV_CTA =
-  "inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-200/70 transition hover:bg-indigo-500";
+  "inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#f0a92e] px-3.5 py-2 text-xs font-bold text-[#1a1204] shadow-md shadow-[#f5b74e]/30 transition hover:bg-[#ffca64]";
 
 export const HERO_PRIMARY_CTA =
   "inline-flex items-center justify-center gap-2 rounded-xl bg-[#f5b74e] px-5 py-3 text-sm font-bold text-[#1a1204] shadow-lg shadow-amber-950/30 transition hover:bg-[#ffca64] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f5b74e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#071f1c]";
