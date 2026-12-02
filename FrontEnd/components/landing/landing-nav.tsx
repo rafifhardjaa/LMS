@@ -69,7 +69,7 @@ export function LandingNav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
-          ? "border-slate-200/70 bg-white/90 text-slate-900 shadow-sm backdrop-blur"
+          ? "border-[#d7ece6] bg-white/90 text-[#0b2b27] shadow-sm backdrop-blur"
           : "border-transparent bg-transparent text-white"
       }`}
     >
@@ -78,16 +78,16 @@ export function LandingNav() {
           <span
             className={`flex h-9 w-9 items-center justify-center rounded-xl shadow-md transition ${
               scrolled
-                ? "bg-gradient-to-tr from-indigo-600 to-indigo-500 text-white shadow-indigo-200"
+                ? "bg-gradient-to-tr from-[#0d9488] to-[#0f766e] text-white shadow-[#0d9488]/20"
                 : "bg-white/10 text-[#f5b74e] shadow-black/20 ring-1 ring-white/20"
             }`}
           >
             <GraduationCap className="size-5" />
           </span>
           <span
-            className={`text-sm font-extrabold tracking-tight ${
-              scrolled ? "text-slate-900" : "text-white"
-            }`}
+              className={`text-sm font-extrabold tracking-tight ${
+                scrolled ? "text-[#0b2b27]" : "text-white"
+              }`}
           >
             SiManis
           </span>
@@ -100,7 +100,7 @@ export function LandingNav() {
               href={link.href}
               className={`text-sm font-semibold transition ${
                 scrolled
-                  ? "text-slate-600 hover:text-indigo-600"
+                  ? "text-[#536360] hover:text-[#0d9488]"
                   : "text-white/75 hover:text-[#f5b74e]"
               }`}
             >
@@ -135,7 +135,7 @@ export function LandingNav() {
           onClick={() => setOpen((value) => !value)}
           className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition md:hidden ${
             scrolled
-              ? "border-slate-200 bg-white text-slate-700"
+              ? "border-[#d7ece6] bg-white text-[#0b2b27]"
               : "border-white/20 bg-white/10 text-white"
           }`}
           aria-label="Buka menu navigasi"
@@ -149,7 +149,7 @@ export function LandingNav() {
         <div
           className={`border-t px-6 py-4 md:hidden ${
             scrolled
-              ? "border-slate-200/70 bg-white"
+              ? "border-[#d7ece6] bg-white"
               : "border-white/10 bg-[#071f1c]"
           }`}
         >
@@ -161,7 +161,7 @@ export function LandingNav() {
                 onClick={() => setOpen(false)}
                 className={`text-sm font-semibold transition ${
                   scrolled
-                    ? "text-slate-600 hover:text-indigo-600"
+                    ? "text-[#536360] hover:text-[#0d9488]"
                     : "text-white/80 hover:text-[#f5b74e]"
                 }`}
               >
