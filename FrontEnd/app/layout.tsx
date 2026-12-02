@@ -19,10 +19,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "LMS App",
-    template: "%s | LMS App",
+    default: "SiManis — LMS SMK Mataram",
+    template: "%s | SiManis",
   },
-  description: "Learning Management System",
+  description:
+    "Platform manajemen pembelajaran SMK Mataram: jadwal, materi, tugas, presensi, nilai, dan chat realtime dalam satu portal.",
 };
 
 export default function RootLayout({
@@ -31,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning className="scroll-smooth">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
