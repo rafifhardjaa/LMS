@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { motion } from "framer-motion";
 import { FadeIn, SlideIn, StaggerChildren, StaggerItem } from "@/components/ui/animations";
@@ -12,6 +13,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 const DEFAULT_FOOTER_LINKS = ["Privacy Policy", "Terms of Service", "IT Helpdesk"];
+
+const FOOTER_HREFS: Record<string, string> = {
+  "Privacy Policy": "/privacy",
+  "Terms of Service": "/terms",
+  "IT Helpdesk": "/help",
+};
 const STAT_AVATARS = ["GN", "RA", "SL"] as const;
 const AVATAR_COLORS = ["bg-indigo-500", "bg-rose-400", "bg-teal-500"] as const;
 
@@ -98,9 +105,13 @@ function AuthFooter({ links }: { links: string[] }) {
       </div>
       <div className="flex items-center gap-4 text-xs font-medium">
         {links.map((link) => (
-          <a key={link} href="#" className="hover:text-slate-800 transition">
+          <Link
+            key={link}
+            href={FOOTER_HREFS[link] ?? "/help"}
+            className="hover:text-slate-800 transition"
+          >
             {link}
-          </a>
+          </Link>
         ))}
       </div>
     </motion.footer>

@@ -7,11 +7,10 @@ import { useAuthStore } from "@/lib/store/auth-store";
 import { NAV_CTA } from "./data";
 
 const NAV_LINKS = [
-  { href: "#layanan", label: "Layanan" },
-  { href: "#peran", label: "Peran" },
-  { href: "#modul", label: "Modul" },
-  { href: "#cara-kerja", label: "Cara Kerja" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#layanan", label: "Layanan" },
+  { href: "/#peran", label: "Peran" },
+  { href: "/#cara-kerja", label: "Cara Kerja" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 const emptySubscribe = () => () => {};
@@ -95,7 +94,7 @@ export function LandingNav() {
 
         <nav className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className={`text-sm font-semibold transition ${
@@ -105,7 +104,7 @@ export function LandingNav() {
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -155,7 +154,7 @@ export function LandingNav() {
         >
           <nav className="flex flex-col gap-3">
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
@@ -166,7 +165,7 @@ export function LandingNav() {
                 }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="mt-4">

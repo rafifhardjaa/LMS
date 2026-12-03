@@ -185,25 +185,31 @@ export function LoginForm() {
         <div className="mt-5 space-y-4">
           <p className="text-xs text-slate-600 text-center">
             Butuh bantuan verifikasi akun?{" "}
-            <a
-              href="#"
+            <Link
+              href="/help"
               className="font-bold text-indigo-600 hover:underline"
             >
               Hubungi Admin Dapodik
-            </a>
+            </Link>
           </p>
           <div className="flex items-center justify-center gap-4 text-[11px] font-medium text-slate-500">
-            <a href="#" className="hover:text-slate-700 transition">
+            <Link
+              href="/help#panduan-sso"
+              className="hover:text-slate-700 transition"
+            >
               Panduan SSO
-            </a>
+            </Link>
             <span className="text-slate-300">•</span>
-            <a href="#" className="hover:text-slate-700 transition">
+            <Link
+              href="/privacy"
+              className="hover:text-slate-700 transition"
+            >
               Kebijakan Privasi
-            </a>
+            </Link>
             <span className="text-slate-300">•</span>
-            <a href="#" className="hover:text-slate-700 transition">
+            <Link href="/help" className="hover:text-slate-700 transition">
               Pusat Bantuan IT
-            </a>
+            </Link>
           </div>
         </div>
       </StaggerItem>
