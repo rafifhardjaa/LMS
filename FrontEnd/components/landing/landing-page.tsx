@@ -3,13 +3,9 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { LandingNav } from "./landing-nav";
 import {
-  ClosingCta,
   Faq,
   Hero,
-  Highlights,
   LandingFooter,
-  LandingHelpdesk,
-  ModulesShowcase,
   Roles,
   Services,
   Steps,
@@ -31,15 +27,11 @@ export function LandingPage() {
       <main>
         <Hero />
         <Services />
-        <Highlights />
         <Roles />
-        <ModulesShowcase />
         <Steps />
         <Faq />
-        <ClosingCta />
       </main>
       <LandingFooter />
-      <LandingHelpdesk />
     </div>
   );
 }

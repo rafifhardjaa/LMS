@@ -1,7 +1,6 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -15,7 +14,6 @@ import {
 } from "lucide-react";
 import {
   FadeIn,
-  ScaleIn,
   StaggerChildren,
   StaggerItem,
 } from "@/components/ui/animations";
@@ -24,10 +22,7 @@ import {
   HERO_PRIMARY_CTA,
   HERO_SECONDARY_CTA,
   HERO_SLIDES,
-  HIGHLIGHTS,
   MARQUEE_ITEMS,
-  MODULES,
-  PRIMARY_CTA,
   ROLES,
   SECONDARY_CTA,
   SERVICES,
@@ -66,8 +61,6 @@ const ROLE_ACCENTS: Record<
 
 const FEATURED_SERVICES = SERVICES.filter((service) => service.featured);
 const OTHER_SERVICES = SERVICES.filter((service) => !service.featured);
-const FEATURED_MODULE = MODULES.find((module) => module.featured);
-const OTHER_MODULES = MODULES.filter((module) => !module.featured);
 
 function SectionHeading({
   badge,
@@ -362,82 +355,6 @@ export function Services() {
   );
 }
 
-export function Highlights() {
-  return (
-    <section className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl space-y-16 px-6 lg:px-12">
-        {HIGHLIGHTS.map((item) => (
-          <div
-            key={item.key}
-            className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
-          >
-            <div className={`lg:col-span-6 ${item.reverse ? "lg:order-2" : ""}`}>
-              <FadeIn>
-                <span className={EYEBROW}>{item.eyebrow}</span>
-              </FadeIn>
-              <FadeIn delay={0.05}>
-                <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#0b2b27] sm:text-3xl">
-                  {item.title}
-                </h2>
-              </FadeIn>
-              <FadeIn delay={0.1}>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#536360] sm:text-base">
-                  {item.description}
-                </p>
-              </FadeIn>
-              <FadeIn delay={0.15}>
-                <ul className="mt-5 space-y-2.5">
-                  {item.bullets.map((bullet) => (
-                    <li
-                      key={bullet}
-                      className="flex items-start gap-2 text-sm font-medium text-[#3f5a55]"
-                    >
-                      <Check className="mt-0.5 size-4 shrink-0 text-[#0d9488]" />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </FadeIn>
-              <FadeIn delay={0.2}>
-                <Link href="/auth/login" className={`${PRIMARY_CTA} mt-6`}>
-                  Masuk ke SiManis
-                  <ArrowRight className="size-4" />
-                </Link>
-              </FadeIn>
-            </div>
-            <div className={`lg:col-span-6 ${item.reverse ? "lg:order-1" : ""}`}>
-              <ScaleIn>
-                <div className="relative rounded-[2rem] bg-gradient-to-br from-[#0d9488]/30 via-white to-[#f5b74e]/30 p-1.5 shadow-xl shadow-[#0d9488]/10">
-                  <div className="relative overflow-hidden rounded-[1.6rem]">
-                    <div className="relative aspect-[4/3]">
-                      <Image
-                        src={item.image}
-                        alt={item.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#071f1c]/60 via-transparent to-transparent" />
-                      <div className="absolute bottom-4 left-4 rounded-xl bg-white/95 px-3 py-2 shadow">
-                        <p className="text-[10px] font-bold uppercase tracking-wide text-[#0d9488]">
-                          {item.badgeLabel}
-                        </p>
-                        <p className="text-xs font-bold text-[#0b2b27]">
-                          {item.badgeValue}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ScaleIn>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function Roles() {
   return (
     <section id="peran" className="scroll-mt-24 bg-[#ecfdf9]/60 py-16 sm:py-20">
@@ -497,90 +414,6 @@ export function Roles() {
   );
 }
 
-export function ModulesShowcase() {
-  return (
-    <section id="modul" className="scroll-mt-24 bg-[#f5faf8] py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <SectionHeading
-          badge="Showcase Modul"
-          title="Materi yang tertata rapi per mapel"
-          highlight="rapi per mapel"
-          description="Setiap mapel punya ruangnya sendiri: pertemuan, materi, tugas, dan nilai tersusun jelas."
-        />
-
-        {FEATURED_MODULE ? (
-          <FadeIn className="mt-10">
-            <div className="group relative overflow-hidden rounded-3xl border border-[#d7ece6] shadow-xl shadow-[#0d9488]/10">
-              <div className="relative aspect-[16/10] sm:aspect-[2.4/1]">
-                <Image
-                  src={FEATURED_MODULE.image}
-                  alt={FEATURED_MODULE.title}
-                  fill
-                  sizes="100vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#071f1c]/90 via-[#071f1c]/45 to-transparent" />
-                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10">
-                  <span className="inline-flex w-fit rounded-full bg-[#f5b74e] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#1a1204]">
-                    {FEATURED_MODULE.category}
-                  </span>
-                  <h3 className="mt-3 max-w-lg text-xl font-extrabold text-white sm:text-2xl">
-                    {FEATURED_MODULE.title}
-                  </h3>
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-        ) : null}
-
-        <StaggerChildren className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {OTHER_MODULES.map((module) => (
-            <StaggerItem key={module.title}>
-              <div className="group overflow-hidden rounded-2xl border border-[#d7ece6] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={module.image}
-                    alt={module.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#071f1c]/60 via-transparent to-transparent" />
-                  <span className="absolute left-3 top-3 rounded-full bg-[#f5b74e] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#1a1204]">
-                    {module.category}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between p-4">
-                  <h3 className="text-sm font-bold text-[#0b2b27]">
-                    {module.title}
-                  </h3>
-                  <ArrowRight className="size-4 text-[#0d9488] transition group-hover:translate-x-0.5" />
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
-          <StaggerItem>
-            <Link
-              href="/auth/login"
-              className="flex h-full min-h-[180px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[#0d9488]/40 bg-[#ecfdf9]/60 p-6 text-center transition hover:border-[#0d9488] hover:bg-[#ecfdf9]"
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#0d9488] text-white">
-                <ArrowRight className="size-5" />
-              </span>
-              <span className="text-sm font-bold text-[#0b2b27]">
-                Masuk untuk melihat semua modul
-              </span>
-              <span className="text-xs text-[#536360]">
-                Akses materi sesuai kelas Anda
-              </span>
-            </Link>
-          </StaggerItem>
-        </StaggerChildren>
-      </div>
-    </section>
-  );
-}
-
 export function Steps() {
   return (
     <section id="cara-kerja" className="scroll-mt-24 bg-white py-16 sm:py-20">
@@ -634,13 +467,13 @@ export function Faq() {
               <p className="mt-1 text-xs leading-relaxed text-[#536360]">
                 Hubungi operator sekolah untuk bantuan aktivasi akun dan akses.
               </p>
-              <a
-                href="mailto:halo@smkmataram.sch.id"
+              <Link
+                href="/help"
                 className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#0f766e] transition hover:text-[#0d9488]"
               >
                 <LifeBuoy className="size-3.5" />
                 Hubungi helpdesk
-              </a>
+              </Link>
             </div>
           </FadeIn>
         </div>
@@ -702,129 +535,96 @@ export function Faq() {
   );
 }
 
-export function ClosingCta() {
-  return (
-    <section className="bg-[#f5faf8] py-16 sm:py-20">
-      <div className="mx-auto max-w-5xl px-6 lg:px-12">
-        <FadeIn>
-          <div className="relative overflow-hidden rounded-3xl bg-[#071f1c] px-6 py-12 text-center shadow-2xl shadow-[#0d5c52]/25 sm:px-12 sm:py-16">
-            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px]" />
-            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#f5b74e]/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-[#5eead4]/15 blur-3xl" />
-            <h2 className="relative text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Siap masuk ke <span className="text-[#f5b74e]">kelas</span>?
-            </h2>
-            <p className="relative mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/65">
-              Gunakan akun sekolah Anda untuk mengakses jadwal, materi, tugas,
-              dan nilai dalam satu portal.
-            </p>
-            <div className="relative mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/auth/login" className={HERO_PRIMARY_CTA}>
-                Masuk ke LMS
-                <ArrowRight className="size-4" />
-              </Link>
-              <a href="#layanan" className={HERO_SECONDARY_CTA}>
-                Lihat Layanan
-              </a>
-            </div>
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  );
-}
-
 export function LandingFooter() {
   return (
-    <footer className="border-t border-[#d7ece6] bg-[#f5faf8]">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-12">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#071f1c] text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#f5b74e]/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#5eead4]/10 blur-3xl" />
+
+      <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-12">
         <div>
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0d9488] text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5b74e] text-[#1a1204]">
               <GraduationCap className="size-4" />
             </span>
-            <span className="text-sm font-extrabold tracking-tight text-[#0b2b27]">
+            <span className="text-sm font-extrabold tracking-tight text-white">
               SiManis
             </span>
           </div>
-          <p className="mt-3 max-w-xs text-xs leading-relaxed text-[#536360]">
+          <p className="mt-3 max-w-xs text-xs leading-relaxed text-white/60">
             Portal LMS SMK Mataram untuk jadwal, materi, tugas, presensi, nilai,
             dan komunikasi guru-siswa dalam satu tempat.
           </p>
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5eead4]">
             Jelajahi
           </h3>
-          <ul className="mt-3 space-y-2 text-xs font-semibold text-[#536360]">
+          <ul className="mt-3 space-y-2 text-xs font-semibold text-white/70">
             <li>
-              <a href="#layanan" className="transition hover:text-[#0d9488]">
+              <Link href="/#layanan" className="transition hover:text-[#f5b74e]">
                 Layanan
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#peran" className="transition hover:text-[#0d9488]">
+              <Link href="/#peran" className="transition hover:text-[#f5b74e]">
                 Peran
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#modul" className="transition hover:text-[#0d9488]">
-                Modul
-              </a>
-            </li>
-            <li>
-              <a href="#cara-kerja" className="transition hover:text-[#0d9488]">
+              <Link href="/#cara-kerja" className="transition hover:text-[#f5b74e]">
                 Cara Kerja
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#faq" className="transition hover:text-[#0d9488]">
+              <Link href="/#faq" className="transition hover:text-[#f5b74e]">
                 FAQ
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5eead4]">
             Bantuan
           </h3>
-          <ul className="mt-3 space-y-2 text-xs font-semibold text-[#536360]">
+          <ul className="mt-3 space-y-2 text-xs font-semibold text-white/70">
             <li>
-              <a href="#faq" className="transition hover:text-[#0d9488]">
+              <Link href="/help" className="transition hover:text-[#f5b74e]">
                 Pusat Bantuan
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="transition hover:text-[#0d9488]">
+              <Link href="/help#panduan-sso" className="transition hover:text-[#f5b74e]">
                 Panduan SSO
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="transition hover:text-[#0d9488]">
+              <Link href="/privacy" className="transition hover:text-[#f5b74e]">
                 Kebijakan Privasi
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="#" className="transition hover:text-[#0d9488]">
+              <Link href="/terms" className="transition hover:text-[#f5b74e]">
                 Ketentuan Layanan
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#5eead4]">
             Kontak
           </h3>
-          <ul className="mt-3 space-y-2 text-xs text-[#536360]">
-            <li className="font-semibold text-[#0b2b27]">SMK Mataram</li>
+          <ul className="mt-3 space-y-2 text-xs text-white/60">
+            <li className="font-semibold text-white">SMK Mataram</li>
             <li>Jl. Pendidikan No. 1, Kota</li>
             <li>
               <a
                 href="tel:+6224000000"
-                className="transition hover:text-[#0d9488]"
+                className="transition hover:text-[#f5b74e]"
               >
                 (024) 000-0000
               </a>
@@ -832,7 +632,7 @@ export function LandingFooter() {
             <li>
               <a
                 href="mailto:halo@smkmataram.sch.id"
-                className="transition hover:text-[#0d9488]"
+                className="transition hover:text-[#f5b74e]"
               >
                 halo@smkmataram.sch.id
               </a>
@@ -841,17 +641,17 @@ export function LandingFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[#d7ece6]">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-6 py-5 text-[11px] text-[#536360] sm:flex-row lg:px-12">
+      <div className="relative border-t border-white/10">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-6 py-5 text-[11px] text-white/40 sm:flex-row lg:px-12">
           <p>© 2026 SMK Mataram · SiManis</p>
           <div className="flex items-center gap-4 font-semibold">
-            <a href="#" className="transition hover:text-[#0b2b27]">
+            <Link href="/privacy" className="transition hover:text-white/80">
               Kebijakan Privasi
-            </a>
-            <a href="#" className="transition hover:text-[#0b2b27]">
+            </Link>
+            <Link href="/terms" className="transition hover:text-white/80">
               Ketentuan Layanan
-            </a>
-            <a href="#top" className="transition hover:text-[#0b2b27]">
+            </Link>
+            <a href="#top" className="transition hover:text-[#f5b74e]">
               Kembali ke atas
             </a>
           </div>
@@ -861,15 +661,3 @@ export function LandingFooter() {
   );
 }
 
-export function LandingHelpdesk() {
-  return (
-    <a
-      href="#faq"
-      aria-label="Butuh bantuan?"
-      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-[#f0a92e] px-4 py-3 text-sm font-bold text-[#1a1204] shadow-xl shadow-[#f5b74e]/40 transition hover:bg-[#ffca64]"
-    >
-      <LifeBuoy className="size-4" />
-      <span className="hidden sm:inline">Butuh bantuan?</span>
-    </a>
-  );
-}
