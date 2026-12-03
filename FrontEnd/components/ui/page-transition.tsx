@@ -5,8 +5,13 @@ import { usePathname } from "next/navigation";
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const isPublicPage =
+    pathname === "/" ||
+    pathname === "/help" ||
+    pathname === "/privacy" ||
+    pathname === "/terms";
 
-  if (pathname.startsWith("/auth")) {
+  if (pathname.startsWith("/auth") || isPublicPage) {
     return <>{children}</>;
   }
 
