@@ -9,6 +9,7 @@ type Star = {
   bright?: boolean;
   mint?: boolean;
   flare?: boolean;
+  polaris?: boolean;
 };
 
 type Meteor = {
@@ -63,6 +64,7 @@ const STARS: Star[] = [
   { top: "36%", left: "2%", size: 3, delay: "3.2s", duration: "6.2s", flare: true, mint: true },
   { top: "68%", left: "90%", size: 3, delay: "0.9s", duration: "5.2s", flare: true },
   { top: "48%", left: "96%", size: 2.5, delay: "2.6s", duration: "4.8s", flare: true },
+  { top: "10%", left: "7%", size: 4, delay: "0s", duration: "9s", polaris: true },
 ];
 
 type Cluster = {
@@ -129,13 +131,17 @@ export function HeroParticles() {
       {STARS.map((star, index) => (
         <span
           key={`star-${index}`}
-          className={`landing-star${star.bright ? " landing-star--bright" : ""}${star.flare ? " landing-star--flare" : ""}`}
+          className={`landing-star${star.bright ? " landing-star--bright" : ""}${star.flare ? " landing-star--flare" : ""}${star.polaris ? " landing-star--polaris" : ""}`}
           style={{
             top: star.top,
             left: star.left,
             width: `${star.size}px`,
             height: `${star.size}px`,
-            backgroundColor: star.mint ? "#d1fae5" : "#ffffff",
+            backgroundColor: star.polaris
+              ? "#fff7e6"
+              : star.mint
+                ? "#d1fae5"
+                : "#ffffff",
             animationDelay: star.delay,
             animationDuration: star.duration,
           }}
