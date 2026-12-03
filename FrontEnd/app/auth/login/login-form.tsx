@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
-import { ArrowRight, Eye, EyeOff, Lock } from "lucide-react";
+import { ArrowRight, Lock } from "lucide-react";
 import { StaggerChildren, StaggerItem } from "@/components/ui/animations";
+import { TextField } from "@/components/auth/auth-field";
+import { PasswordField } from "@/components/auth/password-field";
 import { api } from "@/lib/api/client";
 import { useAuthStore } from "@/lib/store/auth-store";
 
@@ -20,7 +22,6 @@ export function LoginForm() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -53,8 +54,6 @@ export function LoginForm() {
       const user = data.data;
       useAuthStore.getState().setUser(user);
 
-      // Akun dengan password awal wajib mengganti password sebelum
-      // mengakses fitur lain (dijaga juga di backend).
       if (data.must_change_password || user.must_change_password) {
         toast.info("Ganti password awal sebelum melanjutkan.");
         router.push("/auth/change-password");
@@ -71,7 +70,6 @@ export function LoginForm() {
             ? "/teacher/dashboard"
             : "/student/dashboard";
 
-      // Honour ?redirect= from middleware when it matches the user's area.
       const redirect = new URLSearchParams(window.location.search).get("redirect");
       if (redirect && redirect.startsWith("/") && redirect.startsWith(`/${homeSegment(role)}`)) {
         target = redirect;
@@ -93,121 +91,90 @@ export function LoginForm() {
       <StaggerItem>
         <div className="flex items-start justify-between">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900 sm:text-2xl">
               Single Sign On
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-500 sm:text-sm">
               Login menggunakan akun yang sudah terdaftar.
             </p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 mt-0.5">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#99f6e4] bg-[#ecfdf9] text-[#0f766e]">
             <Lock className="size-4" />
           </div>
         </div>
       </StaggerItem>
 
       <StaggerItem>
-        <div className="relative flex items-center justify-center my-6">
-          <div className="border-t border-slate-200 w-full" />
+        <div className="relative my-6 flex items-center justify-center">
+          <div className="w-full border-t border-slate-200" />
         </div>
       </StaggerItem>
 
       <StaggerItem>
         <form className="space-y-4" onSubmit={handleSubmit}>
-          <div>
-            <div className="flex justify-between items-center mb-1.5" />
-            <input
-              id="username"
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Username / NIS / Email"
-              className="w-full bg-slate-50 border border-slate-200/90 rounded-xl px-4 py-2.5 text-xs text-slate-500 font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition"
-            />
-          </div>
+          <TextField
+            id="username"
+            label="Username / NIS / Email"
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Masukkan username, NIS, atau email"
+            autoComplete="username"
+            inputClassName="text-sm"
+          />
 
-          <div>
-            <div className="flex justify-between items-center mb-1.5">
-              <label
-                className="text-xs font-semibold text-slate-700"
-                htmlFor="password"
+          <PasswordField
+            id="password"
+            label="Password"
+            value={password}
+            onChange={setPassword}
+            autoComplete="current-password"
+            placeholder="Masukkan kata sandi"
+            inputClassName="text-sm"
+            action={
+              <Link
+                href="/auth/forgot-password"
+                className="text-xs font-bold text-[#0f766e] transition hover:text-[#0d9488] hover:underline"
               >
-                Password
-              </label>
-              <span className="text-[10px] font-medium text-slate-400">
-                Minimal 8 Karakter
-              </span>
-            </div>
-            <div className="relative flex items-center">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
-                <Lock className="size-3" />
-              </span>
-              <input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200/90 rounded-xl pl-9 pr-10 py-2.5 text-xs text-slate-800 tracking-widest focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 transition"
-                aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
-              >
-                {showPassword ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
-              </button>
-            </div>
-          </div>
+                Lupa Password?
+              </Link>
+            }
+          />
 
           <motion.button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition active:scale-[0.99]"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-[#f5b74e] px-4 py-3 text-sm font-bold text-[#1a1204] shadow-lg shadow-amber-950/20 transition hover:bg-[#ffca64] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d9488] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.99]"
             whileHover={{ scale: loading ? 1 : 1.015 }}
             whileTap={{ scale: loading ? 1 : 0.985 }}
           >
             <span>{loading ? "Memverifikasi…" : "MASUK"}</span>
             <ArrowRight className="size-3.5" />
           </motion.button>
-          <div className="flex justify-start pt-1">
-            <Link
-              href="/auth/forgot-password"
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-700 hover:underline"
-            >
-              Lupa Password?
-            </Link>
-          </div>
         </form>
       </StaggerItem>
 
       <StaggerItem>
         <div className="mt-5 space-y-4">
-          <p className="text-xs text-slate-600 text-center">
+          <p className="text-center text-xs text-slate-600">
             Butuh bantuan verifikasi akun?{" "}
             <Link
               href="/help"
-              className="font-bold text-indigo-600 hover:underline"
+              className="font-bold text-[#0f766e] hover:text-[#0d9488] hover:underline"
             >
               Hubungi Admin Dapodik
             </Link>
           </p>
           <div className="flex items-center justify-center gap-4 text-[11px] font-medium text-slate-500">
-            <Link
-              href="/help#panduan-sso"
-              className="hover:text-slate-700 transition"
-            >
+            <Link href="/help#panduan-sso" className="transition hover:text-slate-700">
               Panduan SSO
             </Link>
             <span className="text-slate-300">•</span>
-            <Link
-              href="/privacy"
-              className="hover:text-slate-700 transition"
-            >
+            <Link href="/privacy" className="transition hover:text-slate-700">
               Kebijakan Privasi
             </Link>
             <span className="text-slate-300">•</span>
-            <Link href="/help" className="hover:text-slate-700 transition">
+            <Link href="/help" className="transition hover:text-slate-700">
               Pusat Bantuan IT
             </Link>
           </div>

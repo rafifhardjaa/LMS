@@ -1,5 +1,5 @@
-import { AuthHero, AuthShell, type AuthHeroFeature } from "@/components/auth/auth-shell";
-import { GraduationCapIcon, MailIcon, PhoneLockIcon, ShieldCheckIcon } from "@/components/auth/auth-icons";
+import { AuthHero, AuthPage, type AuthHeroFeature } from "@/components/auth/auth-shell";
+import { MailIcon, PhoneLockIcon, ShieldCheckIcon } from "@/components/auth/auth-icons";
 import { ActivateForm } from "./activate-form";
 
 const HERO_FEATURES: AuthHeroFeature[] = [
@@ -34,9 +34,9 @@ export default async function ActivatePage({
   const { token } = await searchParams;
 
   return (
-    <AuthShell logoIcon={<GraduationCapIcon className="text-lg" />} hero={<Hero />}>
+    <AuthPage hero={<Hero />}>
       <ActivateForm token={token ?? ""} />
-    </AuthShell>
+    </AuthPage>
   );
 }
 
@@ -47,7 +47,7 @@ function Hero() {
       title={
         <>
           Aktivasi Akun
-          <span className="block text-indigo-600">Siswa SiManis</span>
+          <span className="block text-[#f5b74e]">Siswa SiManis</span>
         </>
       }
       description="Buat kata sandi untuk akun yang baru Anda daftarkan. Setelah aktif, akun langsung dapat dipakai masuk ke seluruh layanan SiManis SMK Mataram."
