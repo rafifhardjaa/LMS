@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -29,11 +29,12 @@ import {
   STEPS,
   type LandingHeroSlide,
 } from "./data";
+import { HeroBackdrop } from "./hero-backdrop";
+import { HeroConstellations } from "./hero-constellations";
+import { HeroParticles } from "./hero-particles";
 
 const EYEBROW =
   "inline-flex items-center gap-2 rounded-full border border-[#0d9488]/20 bg-[#ecfdf9] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0f766e]";
-
-const TILE_POSITIONS = ["-left-2 top-16", "right-0 top-24", "bottom-10 left-10"];
 
 const ROLE_ACCENTS: Record<
   "mint" | "amber" | "coral",
@@ -111,66 +112,140 @@ function SectionHeading({
   );
 }
 
-function HeroVisual({ slide }: { slide: LandingHeroSlide }) {
-  const reduceMotion = useReducedMotion();
+type HeroOrbit = {
+  radius: number;
+  start: number;
+  duration: number;
+  ringClass: string;
+  depthClass: string;
+};
 
+const HERO_ORBITS: HeroOrbit[] = [
+  {
+    radius: 130,
+    start: 180,
+    duration: 42,
+    ringClass: "hero-orbit-ring--dashed",
+    depthClass: "hero-orbit-card--near",
+  },
+  {
+    radius: 152,
+    start: 0,
+    duration: 56,
+    ringClass: "hero-orbit-ring--solid",
+    depthClass: "hero-orbit-card--mid",
+  },
+  {
+    radius: 174,
+    start: 135,
+    duration: 72,
+    ringClass: "hero-orbit-ring--dotted",
+    depthClass: "hero-orbit-card--far",
+  },
+];
+
+function HeroVisual({ slide }: { slide: LandingHeroSlide }) {
   return (
     <div className="relative mx-auto flex h-[320px] w-full max-w-md items-center justify-center sm:h-[400px]">
-      <div className="absolute h-72 w-72 rounded-full border border-white/10" />
-      <div className="absolute h-56 w-56 rounded-full border border-dashed border-[#5eead4]/30" />
-      <div className="absolute h-40 w-40 rounded-full bg-gradient-to-br from-[#5eead4]/25 via-transparent to-[#f5b74e]/20 blur-2xl" />
-      <div className="absolute left-4 top-6 h-3 w-3 rounded-full bg-[#f5b74e]" />
-      <div className="absolute bottom-8 right-8 h-2.5 w-2.5 rounded-full bg-[#5eead4]" />
+      <div className="hero-orbit-scene">
+        {HERO_ORBITS.map((orbit) => (
+          <div
+            key={`orbit-ring-${orbit.radius}`}
+            aria-hidden="true"
+            className={`hero-orbit-ring ${orbit.ringClass}`}
+            style={{
+              width: `${orbit.radius * 2}px`,
+              height: `${orbit.radius * 2}px`,
+            }}
+          />
+        ))}
 
-      <div className="relative z-10 flex h-32 w-32 items-center justify-center rounded-[2rem] border border-white/15 bg-white/5 shadow-2xl backdrop-blur">
-        <div className="absolute inset-3 rounded-[1.5rem] bg-gradient-to-br from-[#0d5c52] via-[#0b2b27] to-[#071f1c]" />
-        <GraduationCap className="relative size-10 text-[#f5b74e]" />
-      </div>
+        <div className="absolute h-40 w-40 rounded-full bg-gradient-to-br from-[#5eead4]/25 via-transparent to-[#f5b74e]/20 blur-2xl" />
+        <div className="absolute left-4 top-6 h-3 w-3 rounded-full bg-[#f5b74e]" />
+        <div className="absolute bottom-8 right-8 h-2.5 w-2.5 rounded-full bg-[#5eead4]" />
 
-      {slide.icons.map((item, index) => (
-        <motion.div
-          key={`${slide.id}-${item.label}`}
-          className={`absolute z-20 flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 shadow-xl backdrop-blur ${
-            TILE_POSITIONS[index] ?? ""
-          }`}
-          animate={reduceMotion ? undefined : { y: [0, -8, 0] }}
-          transition={
-            reduceMotion
-              ? undefined
-              : {
-                  duration: 4 + index * 0.7,
-                  repeat: Infinity,
-                  ease: "easeInOut",
+        <div className="hero-orbit-center" aria-hidden="true">
+          <div className="hero-orbit-sun-glow" />
+          <div className="hero-orbit-sun-core" />
+          <GraduationCap className="hero-orbit-sun-icon" />
+        </div>
+
+        {slide.icons.map((item, index) => {
+          const orbit = HERO_ORBITS[index];
+
+          if (!orbit) return null;
+
+          return (
+            <div
+              key={`${slide.id}-${item.label}`}
+              className="hero-orbit-spin"
+              style={
+                {
+                  "--orbit-start": `${orbit.start}deg`,
+                  "--orbit-duration": `${orbit.duration}s`,
+                } as CSSProperties
+              }
+            >
+              <div
+                className="hero-orbit-arm"
+                style={
+                  { "--orbit-radius": `${orbit.radius}px` } as CSSProperties
                 }
-          }
+              >
+                <div className="hero-orbit-counter">
+                  <div
+                    className={`hero-orbit-card ${orbit.depthClass} flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 shadow-xl backdrop-blur`}
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5b74e]/15 text-[#f5b74e]">
+                      <item.icon className="size-4" />
+                    </span>
+                    <span className="text-[11px] font-bold text-white">
+                      {item.label}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function MarqueeGroup({
+  items,
+  hidden,
+}: {
+  items: string[];
+  hidden?: boolean;
+}) {
+  return (
+    <div
+      className="landing-marquee-group"
+      aria-hidden={hidden ? true : undefined}
+    >
+      {items.map((item, index) => (
+        <span
+          key={`${item}-${index}`}
+          className="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-white/50"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5b74e]/15 text-[#f5b74e]">
-            <item.icon className="size-4" />
-          </span>
-          <span className="text-[11px] font-bold text-white">
-            {item.label}
-          </span>
-        </motion.div>
+          {item}
+          <span className="h-1 w-1 rounded-full bg-[#f5b74e]" />
+        </span>
       ))}
     </div>
   );
 }
 
 function HeroMarquee() {
-  const items = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  const items = Array.from({ length: 4 }, () => MARQUEE_ITEMS).flat();
 
   return (
     <div className="relative overflow-hidden border-t border-white/10 bg-white/[0.03] py-4">
-      <div className="landing-marquee flex w-max items-center gap-8">
-        {items.map((item, index) => (
-          <span
-            key={`${item}-${index}`}
-            className="flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-white/50"
-          >
-            {item}
-            <span className="h-1 w-1 rounded-full bg-[#f5b74e]" />
-          </span>
-        ))}
+      <div className="landing-marquee flex w-max">
+        <MarqueeGroup items={items} />
+        <MarqueeGroup items={items} hidden />
       </div>
     </div>
   );
@@ -194,9 +269,9 @@ export function Hero() {
       aria-roledescription="carousel"
       aria-label="Sorotan SiManis"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:64px_64px]" />
-      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#14b8a6]/20 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#f5b74e]/15 blur-3xl" />
+      <HeroBackdrop />
+      <HeroConstellations />
+      <HeroParticles />
 
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pb-6 pt-28 lg:px-12 lg:pb-8 lg:pt-32">
         <div className="flex flex-1 items-center">
