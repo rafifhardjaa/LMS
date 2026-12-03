@@ -203,9 +203,12 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
             Kembali ke Login
           </Link>
           <span className="text-slate-300">•</span>
-          <a href="#" className="hover:text-slate-700 transition">
+          <Link
+            href="/help#panduan-sso"
+            className="hover:text-slate-700 transition"
+          >
             Panduan SSO
-          </a>
+          </Link>
         </div>
       </div>
     </form>

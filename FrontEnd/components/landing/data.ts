@@ -108,47 +108,6 @@ export const ROLES: LandingRole[] = [
   },
 ];
 
-export type LandingModule = {
-  title: string;
-  category: string;
-  image: string;
-  featured?: boolean;
-};
-
-export const MODULES: LandingModule[] = [
-  {
-    title: "Algoritma & Big-O",
-    category: "Informatika",
-    image: "/modules/algo-big-o.jpg",
-    featured: true,
-  },
-  {
-    title: "AI & Machine Learning",
-    category: "Informatika",
-    image: "/modules/ai-ml.jpg",
-  },
-  {
-    title: "Kalkulus & Matriks",
-    category: "Matematika",
-    image: "/modules/calc-matrix.jpg",
-  },
-  {
-    title: "English Research",
-    category: "Bahasa Inggris",
-    image: "/modules/english-research.jpg",
-  },
-  {
-    title: "Termodinamika & Gelombang",
-    category: "Fisika",
-    image: "/modules/thermo-wave.jpg",
-  },
-  {
-    title: "UI/UX untuk DKV",
-    category: "Desain",
-    image: "/modules/uiux-dkv.jpg",
-  },
-];
-
 export type LandingStep = {
   number: string;
   title: string;
@@ -240,55 +199,6 @@ export const MARQUEE_ITEMS = [
   "Chat",
   "Transkrip",
   "Rapor",
-];
-
-export type LandingHighlight = {
-  key: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  bullets: string[];
-  image: string;
-  imageAlt: string;
-  badgeLabel: string;
-  badgeValue: string;
-  reverse?: boolean;
-};
-
-export const HIGHLIGHTS: LandingHighlight[] = [
-  {
-    key: "guru",
-    eyebrow: "Untuk Guru",
-    title: "Kelola kelas tanpa ribet",
-    description:
-      "Buat pertemuan, unggah materi, susun tugas, dan catat nilai dari satu dasbor yang rapi.",
-    bullets: [
-      "Materi & tugas terpusat",
-      "Presensi kelas cepat",
-      "Rekap nilai otomatis",
-    ],
-    image: "/modules/calc-matrix.jpg",
-    imageAlt: "Ilustrasi modul Kalkulus dan Matriks",
-    badgeLabel: "Dasbor Guru",
-    badgeValue: "Materi · Tugas · Nilai",
-  },
-  {
-    key: "siswa",
-    eyebrow: "Untuk Siswa",
-    title: "Belajar sesuai ritme",
-    description:
-      "Lihat jadwal, unduh materi, kumpulkan tugas, dan pantau nilai kapan saja.",
-    bullets: [
-      "Jadwal & materi jelas",
-      "Kumpulkan tugas online",
-      "Transkrip & nilai transparan",
-    ],
-    image: "/modules/algo-big-o.jpg",
-    imageAlt: "Ilustrasi modul Algoritma dan Big-O",
-    badgeLabel: "Dasbor Siswa",
-    badgeValue: "Jadwal · Tugas · Transkrip",
-    reverse: true,
-  },
 ];
 
 export type LandingFaq = {
