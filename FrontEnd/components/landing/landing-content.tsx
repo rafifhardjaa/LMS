@@ -161,8 +161,6 @@ function HeroVisual({ slide }: { slide: LandingHeroSlide }) {
         ))}
 
         <div className="absolute h-40 w-40 rounded-full bg-gradient-to-br from-[#5eead4]/25 via-transparent to-[#f5b74e]/20 blur-2xl" />
-        <div className="absolute left-4 top-6 h-3 w-3 rounded-full bg-[#f5b74e]" />
-        <div className="absolute bottom-8 right-8 h-2.5 w-2.5 rounded-full bg-[#5eead4]" />
 
         <div className="hero-orbit-center" aria-hidden="true">
           <div className="hero-orbit-sun-glow" />
@@ -317,7 +315,7 @@ export function Hero() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-6 flex items-center justify-between">
+        <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-2">
             {HERO_SLIDES.map((item, slideIndex) => (
               <button
@@ -334,6 +332,7 @@ export function Hero() {
               />
             ))}
           </div>
+          <div className="h-4 w-px bg-white/15" />
           <div className="flex items-center gap-2">
             <button
               type="button"

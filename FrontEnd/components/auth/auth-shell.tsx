@@ -51,7 +51,7 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   return (
     <div
       style={{ fontFamily: plusJakartaSans.style.fontFamily }}
-      className="relative min-h-screen overflow-hidden bg-[#071f1c] text-white antialiased"
+      className="site-scrollbar-hide relative min-h-screen overflow-hidden bg-[#071f1c] text-white antialiased"
     >
       <AuthSpaceBackdrop />
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 lg:px-12">
