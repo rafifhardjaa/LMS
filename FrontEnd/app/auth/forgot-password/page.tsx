@@ -1,5 +1,5 @@
-import { AuthHero, AuthShell, type AuthHeroFeature } from "@/components/auth/auth-shell";
-import { GraduationCapIcon, MailIcon, ShieldCheckIcon, SyncIcon } from "@/components/auth/auth-icons";
+import { AuthHero, AuthPage, type AuthHeroFeature } from "@/components/auth/auth-shell";
+import { MailIcon, ShieldCheckIcon, SyncIcon } from "@/components/auth/auth-icons";
 import { ForgotPasswordForm } from "./forgot-password-form";
 
 const HERO_FEATURES: AuthHeroFeature[] = [
@@ -28,9 +28,9 @@ const HERO_FEATURES: AuthHeroFeature[] = [
 
 export default function ForgotPasswordPage() {
   return (
-    <AuthShell logoIcon={<GraduationCapIcon className="text-lg" />} hero={<Hero />}>
+    <AuthPage hero={<Hero />}>
       <ForgotPasswordForm />
-    </AuthShell>
+    </AuthPage>
   );
 }
 
@@ -41,7 +41,7 @@ function Hero() {
       title={
         <>
           Lupa Kata Sandi?
-          <span className="block text-indigo-600">Pulihkan Akun SiManis</span>
+          <span className="block text-[#f5b74e]">Pulihkan Akun SiManis</span>
         </>
       }
       description="Masukkan email atau nomor induk Anda. Bila identitas tersebut terdaftar, kami akan mengirim tautan untuk membuat kata sandi baru."

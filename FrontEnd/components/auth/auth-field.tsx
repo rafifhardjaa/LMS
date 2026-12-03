@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { Label } from "@/components/ui/label";
 
 const FIELD_INPUT_CLASS =
-  "w-full bg-slate-50 border border-slate-200/90 rounded-xl py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition disabled:opacity-60";
+  "w-full bg-slate-50 border border-slate-200/90 rounded-xl py-2.5 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0d9488]/20 focus:border-[#0d9488] transition disabled:opacity-60";
 
 interface FieldFrameProps {
   id: string;

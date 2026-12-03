@@ -1,6 +1,6 @@
 "use client";
 
-import { AuthHero, AuthShell, type AuthHeroFeature } from "@/components/auth/auth-shell";
+import { AuthHero, AuthPage, type AuthHeroFeature } from "@/components/auth/auth-shell";
 import { GraduationCapIcon, ShieldCheckIcon, ZapIcon } from "@/components/auth/auth-icons";
 import { LoginForm } from "./login-form";
 
@@ -27,9 +27,9 @@ const HERO_FEATURES: AuthHeroFeature[] = [
 
 export default function LoginPage() {
   return (
-    <AuthShell logoIcon={<GraduationCapIcon className="text-lg" />} hero={<Hero />}>
+    <AuthPage hero={<Hero />}>
       <LoginForm />
-    </AuthShell>
+    </AuthPage>
   );
 }
 

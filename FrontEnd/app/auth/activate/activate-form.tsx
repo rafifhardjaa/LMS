@@ -78,7 +78,7 @@ export function ActivateForm({ token }: ActivateFormProps) {
 
         <Link
           href="/auth/forgot-password"
-          className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition"
+          className="w-full py-3 px-4 rounded-xl bg-[#f5b74e] hover:bg-[#ffca64] text-[#1a1204] text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-950/20 transition"
         >
           Kirim Ulang Tautan Aktivasi
           <ArrowRight className="size-3.5" />
@@ -112,7 +112,7 @@ export function ActivateForm({ token }: ActivateFormProps) {
 
         <Link
           href="/auth/login"
-          className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition"
+          className="w-full py-3 px-4 rounded-xl bg-[#f5b74e] hover:bg-[#ffca64] text-[#1a1204] text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-950/20 transition"
         >
           Masuk ke Portal
           <ArrowRight className="size-3.5" />
@@ -125,7 +125,7 @@ export function ActivateForm({ token }: ActivateFormProps) {
     <form className="space-y-4" onSubmit={handleSubmit} noValidate>
       <div className="flex items-start justify-between">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ecfdf9] border border-[#99f6e4] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0f766e]">
             Langkah Terakhir
           </span>
           <h2 className="mt-2 text-xl font-bold text-slate-900">Buat Kata Sandi</h2>
@@ -133,7 +133,7 @@ export function ActivateForm({ token }: ActivateFormProps) {
             Tentukan kata sandi untuk mengaktifkan akun SiManis Anda.
           </p>
         </div>
-        <div className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 mt-0.5">
+        <div className="w-9 h-9 rounded-xl bg-[#ecfdf9] border border-[#99f6e4] flex items-center justify-center text-[#0f766e] shrink-0 mt-0.5">
           <ShieldCheckIcon className="size-4" />
         </div>
       </div>
@@ -178,7 +178,7 @@ export function ActivateForm({ token }: ActivateFormProps) {
       <motion.button
         type="submit"
         disabled={loading}
-        className="w-full mt-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25 transition active:scale-[0.99]"
+        className="w-full mt-1 py-3 px-4 rounded-xl bg-[#f5b74e] hover:bg-[#ffca64] disabled:opacity-60 disabled:cursor-not-allowed text-[#1a1204] text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-amber-950/20 transition active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0d9488] focus-visible:ring-offset-2"
         whileHover={{ scale: loading ? 1 : 1.015 }}
         whileTap={{ scale: loading ? 1 : 0.985 }}
       >
@@ -189,7 +189,7 @@ export function ActivateForm({ token }: ActivateFormProps) {
       <div className="border-t border-slate-200 pt-4">
         <p className="text-xs text-slate-600">
           Sudah punya kata sandi?{" "}
-          <Link href="/auth/login" className="font-bold text-indigo-600 hover:underline">
+          <Link href="/auth/login" className="font-bold text-[#0f766e] hover:text-[#0d9488] hover:underline">
             Masuk di sini
           </Link>
         </p>
