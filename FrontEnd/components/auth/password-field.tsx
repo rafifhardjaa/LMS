@@ -15,6 +15,7 @@ interface PasswordFieldProps {
   placeholder?: string;
   hint?: ReactNode;
   action?: ReactNode;
+  inputClassName?: string;
 }
 
 /** Password input with a self-contained visibility toggle. */
@@ -27,6 +28,7 @@ export function PasswordField({
   placeholder,
   hint,
   action,
+  inputClassName,
 }: PasswordFieldProps) {
   const [show, setShow] = useState(false);
 
@@ -42,7 +44,7 @@ export function PasswordField({
       autoComplete={autoComplete}
       onChange={(e) => onChange(e.target.value)}
       icon={<Lock className="size-3.5" />}
-      inputClassName="tracking-widest placeholder:tracking-normal"
+      inputClassName={cn("tracking-widest placeholder:tracking-normal", inputClassName)}
       suffix={
         <button
           type="button"

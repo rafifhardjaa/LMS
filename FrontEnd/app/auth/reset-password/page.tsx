@@ -1,5 +1,5 @@
-import { AuthHero, AuthShell, type AuthHeroFeature } from "@/components/auth/auth-shell";
-import { GraduationCapIcon, PhoneLockIcon, ShieldCheckIcon, SyncIcon } from "@/components/auth/auth-icons";
+import { AuthHero, AuthPage, type AuthHeroFeature } from "@/components/auth/auth-shell";
+import { PhoneLockIcon, ShieldCheckIcon, SyncIcon } from "@/components/auth/auth-icons";
 import { ResetPasswordForm } from "./reset-password-form";
 
 const HERO_FEATURES: AuthHeroFeature[] = [
@@ -34,9 +34,9 @@ export default async function ResetPasswordPage({
   const { token } = await searchParams;
 
   return (
-    <AuthShell logoIcon={<GraduationCapIcon className="text-lg" />} hero={<Hero />}>
+    <AuthPage hero={<Hero />}>
       <ResetPasswordForm token={token ?? ""} />
-    </AuthShell>
+    </AuthPage>
   );
 }
 
@@ -47,7 +47,7 @@ function Hero() {
       title={
         <>
           Buat Kata Sandi Baru
-          <span className="block text-indigo-600">Akun Terpadu SiManis</span>
+          <span className="block text-[#f5b74e]">Akun Terpadu SiManis</span>
         </>
       }
       description="Halaman ini hanya dapat dibuka dari tautan resmi yang dikirim ke email Anda. Setelah tersimpan, seluruh sesi lama berakhir dan Anda dapat masuk kembali."

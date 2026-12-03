@@ -381,6 +381,37 @@ html:has(.student-scrollbar-hide) {
   }
 }
 
+.auth-space-orbit {
+  position: absolute;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.auth-space-orbit--a {
+  width: 120%;
+  height: 55%;
+  left: -20%;
+  top: 15%;
+  transform: rotate(-18deg);
+}
+
+.auth-space-orbit--b {
+  width: 90%;
+  height: 35%;
+  left: 10%;
+  top: 25%;
+  transform: rotate(-18deg);
+  border-color: rgba(94, 234, 212, 0.06);
+}
+
+.auth-space-star {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0.7;
+  box-shadow: 0 0 6px 1px rgba(94, 234, 212, 0.35);
+}
+
 .landing-space-nebula {
   background:
     linear-gradient(
