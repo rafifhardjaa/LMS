@@ -7,22 +7,73 @@ type Constellation = {
 };
 
 const SAGITTARIUS: Constellation = {
-  viewBox: "0 0 200 180",
+  viewBox: "0 0 320 270",
   points: [
-    [70, 88],
-    [112, 72],
-    [148, 92],
-    [140, 128],
-    [98, 140],
-    [66, 118],
-    [98, 42],
-    [172, 82],
-    [182, 56],
-    [158, 42],
-    [42, 104],
-    [22, 118],
-    [84, 168],
-    [126, 170],
+    [78, 30],
+    [112, 52],
+    [128, 48],
+    [214, 30],
+    [148, 82],
+    [180, 70],
+    [196, 76],
+    [168, 100],
+    [148, 115],
+    [132, 96],
+    [212, 112],
+    [245, 114],
+    [280, 82],
+    [206, 142],
+    [225, 162],
+    [92, 92],
+    [58, 112],
+    [36, 138],
+    [74, 188],
+    [92, 216],
+    [122, 196],
+    [144, 236],
+  ],
+  edges: [
+    [0, 1],
+    [1, 2],
+    [2, 4],
+    [2, 5],
+    [3, 6],
+    [5, 6],
+    [4, 7],
+    [7, 6],
+    [7, 8],
+    [6, 10],
+    [10, 11],
+    [11, 12],
+    [10, 13],
+    [13, 14],
+    [8, 9],
+    [9, 15],
+    [15, 16],
+    [16, 17],
+    [17, 18],
+    [18, 19],
+    [19, 20],
+    [19, 21],
+  ],
+};
+
+const SCORPIO: Constellation = {
+  viewBox: "0 0 320 270",
+  points: [
+    [56, 168],
+    [42, 180],
+    [68, 212],
+    [108, 215],
+    [144, 205],
+    [162, 132],
+    [190, 96],
+    [202, 82],
+    [224, 74],
+    [274, 48],
+    [254, 24],
+    [276, 82],
+    [279, 110],
   ],
   edges: [
     [0, 1],
@@ -30,44 +81,13 @@ const SAGITTARIUS: Constellation = {
     [2, 3],
     [3, 4],
     [4, 5],
-    [5, 0],
-    [0, 6],
-    [6, 1],
-    [2, 7],
-    [7, 8],
-    [8, 9],
-    [9, 1],
-    [5, 10],
-    [10, 11],
-    [4, 12],
-    [3, 13],
-  ],
-};
-
-const PISCES: Constellation = {
-  viewBox: "0 0 140 190",
-  points: [
-    [40, 38],
-    [68, 26],
-    [94, 42],
-    [82, 68],
-    [50, 64],
-    [72, 100],
-    [86, 128],
-    [120, 156],
-    [36, 160],
-  ],
-  edges: [
-    [0, 1],
-    [1, 2],
-    [2, 3],
-    [3, 4],
-    [4, 0],
-    [3, 5],
     [5, 6],
     [6, 7],
     [7, 8],
-    [8, 5],
+    [8, 9],
+    [10, 9],
+    [9, 11],
+    [11, 12],
   ],
 };
 
@@ -90,7 +110,7 @@ function ConstellationSvg({ data }: { data: Constellation }) {
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke="rgba(255, 255, 255, 0.22)"
+            stroke="rgba(255, 255, 255, 0.24)"
             strokeWidth={1}
             vectorEffect="non-scaling-stroke"
           />
@@ -119,8 +139,8 @@ export function HeroConstellations() {
       <div className="landing-constellation absolute left-[3%] top-[54%] hidden w-[250px] lg:block">
         <ConstellationSvg data={SAGITTARIUS} />
       </div>
-      <div className="landing-constellation absolute right-[12%] top-[7%] hidden w-[170px] lg:block">
-        <ConstellationSvg data={PISCES} />
+      <div className="landing-constellation absolute right-[12%] top-[7%] hidden w-[220px] lg:block">
+        <ConstellationSvg data={SCORPIO} />
       </div>
     </div>
   );
