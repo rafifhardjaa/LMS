@@ -1,3 +1,4 @@
+import { HeroNebula } from "./hero-nebula";
 import { HeroSaturn } from "./hero-saturn";
 
 export function HeroBackdrop() {
@@ -7,6 +8,7 @@ export function HeroBackdrop() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <div className="absolute inset-0 landing-space-nebula" />
+      <HeroNebula />
       <div className="landing-orbit landing-orbit--a">
         <span className="landing-orbit-dot" />
       </div>

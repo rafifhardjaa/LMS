@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -117,7 +117,6 @@ type HeroOrbit = {
   start: number;
   duration: number;
   ringClass: string;
-  depthClass: string;
 };
 
 const HERO_ORBITS: HeroOrbit[] = [
@@ -126,28 +125,211 @@ const HERO_ORBITS: HeroOrbit[] = [
     start: 180,
     duration: 42,
     ringClass: "hero-orbit-ring--dashed",
-    depthClass: "hero-orbit-card--near",
   },
   {
     radius: 152,
     start: 0,
     duration: 56,
     ringClass: "hero-orbit-ring--solid",
-    depthClass: "hero-orbit-card--mid",
   },
   {
     radius: 174,
     start: 135,
     duration: 72,
     ringClass: "hero-orbit-ring--dotted",
-    depthClass: "hero-orbit-card--far",
   },
 ];
 
+const HERO_ORBIT_TILT = 0.42;
+const HERO_ORBIT_ROTATION_DEG = -24;
+const HERO_ORBIT_ROTATION = (HERO_ORBIT_ROTATION_DEG * Math.PI) / 180;
+const HERO_ORBIT_COS = Math.cos(HERO_ORBIT_ROTATION);
+const HERO_ORBIT_SIN = Math.sin(HERO_ORBIT_ROTATION);
+const HERO_ORBIT_PARTICLE_COUNTS = [45, 60, 75] as const;
+
+type OrbitParticle = {
+  orbit: number;
+  angle: number;
+  jitter: number;
+  size: number;
+  alpha: number;
+  color: string;
+  drift: number;
+  phase: number;
+  sparkle: boolean;
+};
+
 function HeroVisual({ slide }: { slide: LandingHeroSlide }) {
+  const reduceMotion = useReducedMotion();
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const particleCanvasRef = useRef<HTMLCanvasElement>(null);
+  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const canvas = particleCanvasRef.current;
+    const ctx = canvas?.getContext("2d") ?? null;
+
+    let CW = 0;
+    let CH = 0;
+    let DPR = 1;
+    let elapsed = 0;
+    let last = performance.now();
+    let raf = 0;
+
+    const particles: OrbitParticle[] = [];
+    let seed = 19;
+    const rnd = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+    const colors = ["#ffffff", "#d1fae5", "#f5b74e"];
+
+    HERO_ORBIT_PARTICLE_COUNTS.forEach((count, orbitIndex) => {
+      for (let i = 0; i < count; i += 1) {
+        const sparkle = rnd() < 0.07;
+
+        particles.push({
+          orbit: orbitIndex,
+          angle: rnd() * Math.PI * 2,
+          jitter: (rnd() * 2 - 1) * 3.5,
+          size: sparkle ? 1.3 + rnd() * 0.7 : 0.6 + rnd() * 0.7,
+          alpha: sparkle ? 0.65 + rnd() * 0.3 : 0.3 + rnd() * 0.45,
+          color: colors[Math.floor(rnd() * colors.length)],
+          drift: (0.012 + rnd() * 0.02) * (rnd() < 0.5 ? -1 : 1),
+          phase: rnd() * Math.PI * 2,
+          sparkle,
+        });
+      }
+    });
+
+    const updateCards = (time: number) => {
+      slide.icons.forEach((_, index) => {
+        const orbit = HERO_ORBITS[index];
+        const card = cardRefs.current[index];
+
+        if (!orbit || !card) return;
+
+        const angle =
+          (orbit.start * Math.PI) / 180 +
+          (Math.PI * 2 * time) / orbit.duration;
+        const x0 = Math.cos(angle) * orbit.radius;
+        const y0 = Math.sin(angle) * orbit.radius * HERO_ORBIT_TILT;
+        const x = x0 * HERO_ORBIT_COS - y0 * HERO_ORBIT_SIN;
+        const y = x0 * HERO_ORBIT_SIN + y0 * HERO_ORBIT_COS;
+        const depth = Math.min(
+          1,
+          Math.max(0, y / (2 * orbit.radius) + 0.5),
+        );
+        const scale = 0.94 + depth * 0.08;
+
+        card.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${scale})`;
+        card.style.zIndex = String(20 + Math.round(depth * 10));
+        card.style.opacity = String(0.9 + depth * 0.1);
+      });
+    };
+
+    const resizeCanvas = () => {
+      if (!scene || !canvas || !ctx) return false;
+
+      const width = scene.clientWidth;
+      const height = scene.clientHeight;
+
+      if (!width || !height) return false;
+
+      CW = width;
+      CH = height;
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(CW * DPR);
+      canvas.height = Math.round(CH * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      return true;
+    };
+
+    const drawParticles = (time: number) => {
+      if (!ctx || !CW || !CH) return;
+
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, CW, CH);
+
+      const cx = CW / 2;
+      const cy = CH / 2;
+
+      particles.forEach((particle) => {
+        const orbit = HERO_ORBITS[particle.orbit];
+
+        if (!orbit) return;
+
+        const angle = particle.angle + particle.drift * time;
+        const radial = orbit.radius + particle.jitter;
+        const x0 = Math.cos(angle) * radial;
+        const y0 = Math.sin(angle) * radial * HERO_ORBIT_TILT;
+        const x = cx + x0 * HERO_ORBIT_COS - y0 * HERO_ORBIT_SIN;
+        const y = cy + x0 * HERO_ORBIT_SIN + y0 * HERO_ORBIT_COS;
+        const twinkle =
+          0.65 +
+          0.35 *
+            Math.sin(time * (1.2 + particle.size * 0.7) + particle.phase);
+
+        ctx.globalAlpha = particle.alpha * twinkle;
+        ctx.fillStyle = particle.color;
+        ctx.beginPath();
+        ctx.arc(x, y, particle.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (particle.sparkle) {
+          ctx.globalAlpha = particle.alpha * twinkle * 0.18;
+          ctx.beginPath();
+          ctx.arc(x, y, particle.size * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      ctx.globalAlpha = 1;
+    };
+
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      elapsed += dt;
+      updateCards(elapsed);
+      drawParticles(elapsed);
+      raf = requestAnimationFrame(frame);
+    };
+
+    resizeCanvas();
+    updateCards(elapsed);
+
+    if (reduceMotion) {
+      drawParticles(elapsed);
+    } else {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+
+    const observer = new ResizeObserver(() => {
+      if (!resizeCanvas()) return;
+      updateCards(elapsed);
+      drawParticles(elapsed);
+    });
+    if (scene) observer.observe(scene);
+
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
+  }, [reduceMotion, slide.icons]);
+
   return (
     <div className="relative mx-auto flex h-[320px] w-full max-w-md items-center justify-center sm:h-[400px]">
-      <div className="hero-orbit-scene">
+      <div ref={sceneRef} className="hero-orbit-scene">
+        <div aria-hidden="true" className="hero-orbit-contrast" />
+        <canvas
+          ref={particleCanvasRef}
+          aria-hidden="true"
+          className="hero-orbit-particles"
+        />
         {HERO_ORBITS.map((orbit) => (
           <div
             key={`orbit-ring-${orbit.radius}`}
@@ -155,7 +337,8 @@ function HeroVisual({ slide }: { slide: LandingHeroSlide }) {
             className={`hero-orbit-ring ${orbit.ringClass}`}
             style={{
               width: `${orbit.radius * 2}px`,
-              height: `${orbit.radius * 2}px`,
+              height: `${orbit.radius * 2 * HERO_ORBIT_TILT}px`,
+              transform: `translate(-50%, -50%) rotate(${HERO_ORBIT_ROTATION_DEG}deg)`,
             }}
           />
         ))}
@@ -173,36 +356,39 @@ function HeroVisual({ slide }: { slide: LandingHeroSlide }) {
 
           if (!orbit) return null;
 
+          const initialAngle = (orbit.start * Math.PI) / 180;
+          const initialX0 = Math.cos(initialAngle) * orbit.radius;
+          const initialY0 =
+            Math.sin(initialAngle) * orbit.radius * HERO_ORBIT_TILT;
+          const initialX =
+            initialX0 * HERO_ORBIT_COS - initialY0 * HERO_ORBIT_SIN;
+          const initialY =
+            initialX0 * HERO_ORBIT_SIN + initialY0 * HERO_ORBIT_COS;
+          const initialDepth = Math.min(
+            1,
+            Math.max(0, initialY / (2 * orbit.radius) + 0.5),
+          );
+          const initialScale = 0.94 + initialDepth * 0.08;
+
           return (
             <div
               key={`${slide.id}-${item.label}`}
-              className="hero-orbit-spin"
-              style={
-                {
-                  "--orbit-start": `${orbit.start}deg`,
-                  "--orbit-duration": `${orbit.duration}s`,
-                } as CSSProperties
-              }
+              ref={(node) => {
+                cardRefs.current[index] = node;
+              }}
+              className="hero-planet-card flex items-center gap-2 rounded-2xl border px-3 py-2 backdrop-blur-md"
+              style={{
+                transform: `translate(-50%, -50%) translate(${initialX}px, ${initialY}px) scale(${initialScale})`,
+                zIndex: 20 + Math.round(initialDepth * 10),
+                opacity: 0.9 + initialDepth * 0.1,
+              }}
             >
-              <div
-                className="hero-orbit-arm"
-                style={
-                  { "--orbit-radius": `${orbit.radius}px` } as CSSProperties
-                }
-              >
-                <div className="hero-orbit-counter">
-                  <div
-                    className={`hero-orbit-card ${orbit.depthClass} flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-3 py-2 shadow-xl backdrop-blur`}
-                  >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5b74e]/15 text-[#f5b74e]">
-                      <item.icon className="size-4" />
-                    </span>
-                    <span className="text-[11px] font-bold text-white">
-                      {item.label}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f5b74e]/20 text-[#f5b74e]">
+                <item.icon className="size-4" />
+              </span>
+              <span className="text-[11px] font-bold text-white">
+                {item.label}
+              </span>
             </div>
           );
         })}
