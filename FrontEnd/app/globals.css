@@ -478,6 +478,13 @@ html:has(.site-scrollbar-hide) {
   pointer-events: none;
 }
 
+@media (max-width: 1023px) {
+  .hero-backdrop .landing-space-nebula,
+  .hero-backdrop .hero-nebula-canvas {
+    display: none;
+  }
+}
+
 .landing-space-nebula {
   background:
     linear-gradient(
