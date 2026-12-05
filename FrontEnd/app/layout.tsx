@@ -24,6 +24,20 @@ export const metadata: Metadata = {
   },
   description:
     "Platform manajemen pembelajaran SMK Mataram: jadwal, materi, tugas, presensi, nilai, dan chat realtime dalam satu portal.",
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-512x512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      {
+        url: "/apple-touch-icon-180x180.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
+    ],
+    shortcut: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
