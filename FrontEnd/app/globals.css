@@ -663,6 +663,27 @@ html:has(.site-scrollbar-hide) {
   }
 }
 
+.hero-preview-card {
+  animation: hero-preview-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes hero-preview-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-preview-card {
+    animation: none;
+  }
+}
+
 .hero-orbit-scene {
   position: relative;
   display: flex;

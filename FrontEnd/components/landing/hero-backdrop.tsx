@@ -9,10 +9,6 @@ export function HeroBackdrop() {
     >
       <div className="absolute inset-0 landing-space-nebula" />
       <HeroNebula />
-      <div className="landing-orbit landing-orbit--a">
-        <span className="landing-orbit-dot" />
-      </div>
-      <div className="landing-orbit landing-orbit--b" />
       <div className="absolute inset-0 landing-space-grain" />
       <div className="absolute inset-0 landing-space-vignette" />
       <HeroSaturn />
