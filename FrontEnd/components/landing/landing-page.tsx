@@ -1,11 +1,11 @@
-import { Faq, Hero, Roles, Services, Steps } from "./landing-content";
+import { Faq, Hero, Services, Steps, WhySiManis } from "./landing-content";
 
 export function LandingPage() {
   return (
     <main>
       <Hero />
       <Services />
-      <Roles />
+      <WhySiManis />
       <Steps />
       <Faq />
     </main>
