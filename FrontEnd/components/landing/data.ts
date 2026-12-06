@@ -3,11 +3,7 @@ import {
   BookOpen,
   CalendarDays,
   ClipboardCheck,
-  FileText,
-  GraduationCap,
-  LifeBuoy,
   MessageSquare,
-  ShieldCheck,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -22,89 +18,72 @@ export type LandingService = {
 export const SERVICES: LandingService[] = [
   {
     icon: CalendarDays,
-    title: "Kelas & Jadwal",
+    title: "Kelas Lebih Teratur",
     description:
-      "Atur rombel, jadwal pelajaran, dan penugasan guru tanpa bentrok.",
+      "Jadwal, kelas, dan penugasan guru tersusun rapi dalam satu tempat.",
     featured: true,
   },
   {
     icon: BookOpen,
-    title: "Materi & Tugas",
+    title: "Belajar Lebih Terarah",
     description:
-      "Bagikan materi, tugas, dan kuis; siswa mengumpulkan langsung dari portal.",
+      "Materi, tugas, dan kuis tersaji jelas; siswa tahu langkah berikutnya.",
     featured: true,
   },
   {
     icon: ClipboardCheck,
-    title: "Presensi & Nilai",
+    title: "Pantau Tanpa Repot",
     description:
-      "Presensi harian dan rekap nilai per mapel yang rapi dan otomatis.",
+      "Presensi dan nilai tercatat rapi, mudah dilihat kapan saja.",
   },
   {
-    icon: FileText,
-    title: "Transkrip & Rapor",
+    icon: BarChart3,
+    title: "Perkembangan Jelas",
     description:
-      "Lihat transkrip dan rekap nilai siswa dalam satu tampilan yang jelas.",
+      "Lihat hasil belajar dan perkembangan siswa dalam satu tampilan.",
   },
   {
     icon: MessageSquare,
-    title: "Chat Realtime",
+    title: "Komunikasi Lancar",
     description:
-      "Komunikasi guru–siswa lewat WebSocket, cepat dan tetap dalam satu platform.",
+      "Tetap terhubung dengan guru dan teman kelas tanpa pindah aplikasi.",
   },
   {
     icon: Users,
-    title: "Multi-role",
+    title: "Satu Akun, Aman",
     description:
-      "Admin, guru, dan siswa punya ruang kerja serta hak akses masing-masing.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Keamanan SSO",
-    description:
-      "Sesi HttpOnly, kontrol akses berbasis peran, dan validasi data di server.",
-  },
-  {
-    icon: LifeBuoy,
-    title: "Bantuan & Panduan",
-    description:
-      "Panduan penggunaan dan kanal bantuan untuk guru, siswa, dan admin.",
+      "Cukup masuk sekali. Semua kebutuhan belajar dan mengajar sudah siap di satu tempat.",
   },
 ];
 
-export type LandingRole = {
-  key: "admin" | "guru" | "siswa";
+export type LandingReason = {
   accent: "mint" | "amber" | "coral";
-  name: string;
+  title: string;
   description: string;
   icon: LucideIcon;
-  points: string[];
 };
 
-export const ROLES: LandingRole[] = [
+export const REASONS: LandingReason[] = [
   {
-    key: "admin",
     accent: "mint",
-    name: "Admin Sekolah",
-    description: "Pusat kendali data akademik dan operasional sekolah.",
-    icon: ShieldCheck,
-    points: ["Master data & akun", "Jadwal & penempatan", "Pantau seluruh kelas"],
+    title: "Informasi lebih rapi",
+    description:
+      "Jadwal, materi, tugas, dan nilai tersusun dalam satu tempat.",
+    icon: ClipboardCheck,
   },
   {
-    key: "guru",
     accent: "amber",
-    name: "Guru",
-    description: "Kelola pembelajaran dan nilai siswa dengan mudah.",
+    title: "Mudah diikuti",
+    description:
+      "Alur belajar jelas, sehingga siapa pun cepat memahami cara memakainya.",
     icon: BookOpen,
-    points: ["Materi & tugas", "Presensi kelas", "Rekap nilai siswa"],
   },
   {
-    key: "siswa",
     accent: "coral",
-    name: "Siswa",
-    description: "Akses jadwal, materi, tugas, dan nilai dalam satu tempat.",
-    icon: GraduationCap,
-    points: ["Jadwal & materi", "Kumpulkan tugas", "Lihat transkrip nilai"],
+    title: "Tetap terhubung",
+    description:
+      "Komunikasi sekolah tetap dekat, tanpa berpindah aplikasi.",
+    icon: MessageSquare,
   },
 ];
 
@@ -119,13 +98,13 @@ export const STEPS: LandingStep[] = [
     number: "01",
     title: "Masuk dengan akun sekolah",
     description:
-      "Gunakan akun SSO yang diberikan admin. Peran pengguna terdeteksi otomatis.",
+      "Gunakan akun yang diberikan sekolah, tanpa pendaftaran baru.",
   },
   {
     number: "02",
-    title: "Pilih kelas dan mapel",
+    title: "Mulai dari materi",
     description:
-      "Jadwal, materi, dan tugas langsung tersaji sesuai kelas dan mapel Anda.",
+      "Materi dan tugas untuk kelas Anda sudah tersedia—tanpa perlu memilih kelas atau mapel.",
   },
   {
     number: "03",
@@ -142,51 +121,35 @@ export type LandingHeroSlide = {
   titleHighlight: string;
   titleAfter: string;
   description: string;
-  icons: { icon: LucideIcon; label: string }[];
 };
 
 export const HERO_SLIDES: LandingHeroSlide[] = [
   {
     id: "belajar",
-    eyebrow: "Digital Campus",
+    eyebrow: "Sekolah Digital",
     titleBefore: "Belajar ",
     titleHighlight: "Tanpa Batas",
     titleAfter: ", Di Mana Saja",
     description:
-      "Jadwal, materi, tugas, dan nilai terhubung dalam satu portal yang aman dan mudah digunakan.",
-    icons: [
-      { icon: BookOpen, label: "Materi" },
-      { icon: GraduationCap, label: "Belajar" },
-      { icon: MessageSquare, label: "Diskusi" },
-    ],
+      "Jadwal, materi, tugas, dan nilai terhubung dalam satu tempat yang aman dan mudah digunakan.",
   },
   {
     id: "kelola",
-    eyebrow: "Untuk Guru",
+    eyebrow: "Kelola Kelas",
     titleBefore: "Kelola ",
     titleHighlight: "Kelas",
     titleAfter: " Lebih Cepat",
     description:
-      "Buat pertemuan, unggah materi, catat presensi, dan susun tugas dari satu dasbor yang rapi.",
-    icons: [
-      { icon: ClipboardCheck, label: "Presensi" },
-      { icon: CalendarDays, label: "Jadwal" },
-      { icon: Users, label: "Kelas" },
-    ],
+      "Buat pertemuan, unggah materi, catat presensi, dan susun tugas dari satu tempat yang rapi.",
   },
   {
     id: "nilai",
-    eyebrow: "Untuk Siswa",
+    eyebrow: "Pantau Nilai",
     titleBefore: "Nilai & ",
     titleHighlight: "Transkrip",
     titleAfter: " Transparan",
     description:
       "Pantau nilai, unduh transkrip, dan lihat perkembangan belajar kapan saja.",
-    icons: [
-      { icon: FileText, label: "Transkrip" },
-      { icon: BarChart3, label: "Nilai" },
-      { icon: ShieldCheck, label: "Aman" },
-    ],
   },
 ];
 
@@ -210,27 +173,22 @@ export const FAQ: LandingFaq[] = [
   {
     question: "Apa itu SiManis?",
     answer:
-      "SiManis adalah portal Learning Management System SMK Mataram untuk mengakses jadwal, materi, tugas, presensi, nilai, dan komunikasi guru–siswa.",
+      "SiManis adalah ruang belajar digital SMK Mataram untuk mendukung kegiatan belajar mengajar sehari-hari.",
   },
   {
-    question: "Bagaimana cara masuk?",
+    question: "Siapa yang bisa menggunakan SiManis?",
     answer:
-      "Gunakan email terdaftar atau nomor induk (NIS untuk siswa, NIP untuk guru) beserta password dari sekolah. Klik tombol Masuk untuk membuka halaman login.",
+      "SiManis digunakan oleh warga sekolah. Akun diberikan oleh sekolah; jika belum memiliki akun, hubungi operator sekolah.",
   },
   {
-    question: "Lupa password?",
+    question: "Apa saja yang bisa diakses?",
     answer:
-      "Klik “Lupa Password?” di halaman login. Tautan reset akan dikirim ke email terdaftar. Jika belum menerima, hubungi operator sekolah.",
+      "Jadwal, materi, tugas, presensi, nilai, transkrip, dan komunikasi sekolah dalam satu tempat.",
   },
   {
-    question: "Akun belum aktif atau tidak bisa login?",
+    question: "Bagaimana jika butuh bantuan?",
     answer:
-      "Pastikan akun sudah diaktivasi oleh admin. Jika masih bermasalah, hubungi wali kelas atau operator sekolah.",
-  },
-  {
-    question: "Siapa yang bisa saya hubungi?",
-    answer:
-      "Hubungi helpdesk/operator sekolah melalui email halo@smkmataram.sch.id atau kontak yang tertera di footer.",
+      "Buka Pusat Bantuan atau hubungi operator sekolah. Tim helpdesk siap membantu kendala akun dan penggunaan.",
   },
 ];
 

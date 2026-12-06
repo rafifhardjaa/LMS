@@ -8,7 +8,7 @@ import { NAV_CTA } from "./data";
 
 const NAV_LINKS = [
   { href: "/#layanan", label: "Layanan" },
-  { href: "/#peran", label: "Peran" },
+  { href: "/#mengapa", label: "Mengapa" },
   { href: "/#cara-kerja", label: "Cara Kerja" },
   { href: "/#faq", label: "FAQ" },
 ];
