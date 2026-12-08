@@ -277,15 +277,8 @@ export function AnalyticsGrades() {
     setIsRemedialOpen(false);
   }
 
-  function handleBack() {
-    setClassFilter("");
-    setSubjectFilter("");
-    setAssignmentFilter("");
-    setAssignments([]);
-    setGradingRows([]);
-    setStudents([]);
+  function handleCloseLedger() {
     setIsLedgerOpen(false);
-    setIsRemedialOpen(false);
   }
 
   function handleOpenRemedial() {
@@ -443,8 +436,8 @@ export function AnalyticsGrades() {
                 assignmentLabel={selectedAssignmentLabel}
                 opened={isLedgerOpen}
                 onSaveGrade={handleSaveGrade}
-                onChangeFilter={() => setIsLedgerOpen(false)}
-                onBack={handleBack}
+                onChangeFilter={handleCloseLedger}
+                onBack={handleCloseLedger}
                 onDownload={handleDownload}
               />
             </section>
