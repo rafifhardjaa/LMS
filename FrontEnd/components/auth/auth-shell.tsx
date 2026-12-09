@@ -93,12 +93,12 @@ export function AuthPage({
 }) {
   return (
     <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-      <section className="lg:col-span-6">
+      <section className="order-2 lg:order-none lg:col-span-6">
         <div className="max-w-xl">{hero}</div>
       </section>
 
-      <section className="flex justify-center lg:col-span-6 lg:justify-end">
-        <div className="w-full max-w-md rounded-3xl border border-[#f0e2c4] bg-[#fffaf0] p-7 text-slate-800 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] sm:p-8">
+      <section className="flex order-1 justify-center lg:order-none lg:col-span-6 lg:justify-end">
+        <div className="w-full max-w-md rounded-3xl border border-[#f0e2c4] bg-[#fffaf0] p-5 text-slate-800 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] sm:p-8">
           {children}
         </div>
       </section>
@@ -220,7 +220,7 @@ export function AuthHero({
 
       <FadeIn delay={0.1}>
         <div className="mt-4 space-y-3">
-          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[40px]">
+          <h1 className="text-[24px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[40px]">
             {title}
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
