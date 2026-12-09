@@ -345,7 +345,7 @@ export function StudentTranscripts() {
               </div>
 
               {/* Mobile grade cards */}
-              <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden">
+              <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[636px] overflow-y-auto">
                 {gradesLoading ? (
                   <p className="px-4 py-8 text-center text-[12px] text-[#536360]">
                     Memuat transkrip…

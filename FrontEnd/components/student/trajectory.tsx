@@ -172,7 +172,7 @@ export function Trajectory() {
 
         <div className="mt-5">
           {classLoading || coursesLoading ? (
-            <div className="max-h-[474px] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="max-h-[636px] overflow-y-auto lg:max-h-[474px] pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {Array.from({ length: 12 }, (_, index) => (
                   <div
@@ -191,7 +191,7 @@ export function Trajectory() {
               Belum ada jadwal aktif untuk kelas ini.
             </div>
           ) : (
-            <div className="max-h-[474px] overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="max-h-[636px] overflow-y-auto lg:max-h-[474px] pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <StaggerChildren
                 staggerDelay={0.06}
                 className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"

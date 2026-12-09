@@ -48,7 +48,7 @@ export function JadwalTable({ rows }: JadwalTableProps) {
         </span>
       </div>
 
-      <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden">
+      <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[512px] overflow-y-auto">
         {sorted.map((row, index) => {
           const isToday = row.hari === todayName;
           return (
