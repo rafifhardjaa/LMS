@@ -269,24 +269,59 @@ export function TeachersTable({
           <Search className="absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-[#787584]" aria-hidden="true" />
           <input aria-label="Cari guru" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); setError(null); }} placeholder="Cari nama guru, kode guru, NIP, atau email..." className="h-11 w-full rounded-full bg-[#f1f4f9] pl-10 pr-4 text-sm text-[#181c20] outline-none placeholder:text-[#787584] focus:ring-2 focus:ring-[#6c5dd3]/30" />
         </label>
-        <div className="w-[190px] shrink-0">
+        <div className="w-full shrink-0 md:w-[190px]">
           <SearchableDropdown value={fieldFilter} onChange={(v) => { setFieldFilter(v); setPage(1); }} options={fieldOptions} label="Semua Bidang" />
         </div>
-        <div className="w-[190px] shrink-0">
+        <div className="w-full shrink-0 md:w-[190px]">
           <SearchableDropdown value={gradeFilter} onChange={(v) => { setGradeFilter(v); setPage(1); }} options={gradeOptions} label="Semua Tingkat" />
         </div>
-        <div className="w-[190px] shrink-0">
+        <div className="w-full shrink-0 md:w-[190px]">
           <SearchableDropdown value={loadFilter} onChange={(v) => { setLoadFilter(v); setPage(1); }} options={loadOptions} label="Semua Beban" />
         </div>
-        <div className="w-[190px] shrink-0">
+        <div className="w-full shrink-0 md:w-[190px]">
           <SearchableDropdown value={subjectFilter} onChange={(v) => { setSubjectFilter(v); setPage(1); }} options={subjectOptions} label="Semua Mapel" />
         </div>
-        <div className="w-[190px] shrink-0">
+        <div className="w-full shrink-0 md:w-[190px]">
           <SearchableDropdown value={statusFilter} onChange={(v) => { setStatusFilter(v); setPage(1); setLoading(true); setError(null); }} options={statusOptions} label="Semua Status" />
         </div>
         <button type="button" onClick={reset} aria-label="Reset filter" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f1f4f9] text-[#4e566c] hover:bg-[#e5deff] hover:text-[#6c5dd3]"><RefreshCw className="size-[18px]" /></button>
       </div>
-      <div className="overflow-x-auto">
+      <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[476px] overflow-y-auto">
+          {paged.map((teacher) => (
+            <div
+              key={teacher.id}
+              className="rounded-2xl border border-[#eceef3] bg-white p-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <p className="min-w-0 truncate text-sm font-semibold text-[#181c20]">
+                  {teacher.fullName}
+                </p>
+                <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-medium ${teacher.isActive ? "bg-[#ecfdf5] text-[#047857]" : "bg-[#fff7ed] text-[#b45309]"}`}>
+                  <span className="size-1.5 rounded-full bg-current" />
+                  {teacher.isActive ? "Aktif" : "Nonaktif"}
+                </span>
+              </div>
+              <p className="mt-0.5 truncate text-[11px] font-semibold tracking-wide text-[#4331a8]">
+                {teacher.kodeGuru ?? "—"}
+                <span className="font-medium text-[#787584]"> • NIP {teacher.nomorInduk ?? "—"}</span>
+              </p>
+              <p className="mt-1 truncate text-xs text-[#4e566c]">
+                {teacher.majorName ?? "—"} • {teacher.classCount} kelas •{" "}
+                {teacher.scheduleCount} sesi
+              </p>
+              <p className="truncate text-[11px] text-[#787584]">
+                {teacher.email ?? "—"}
+              </p>
+            </div>
+          ))}
+          {!paged.length ? (
+            <p className="px-4 py-10 text-center text-sm text-[#787584]">
+              Tidak ada guru yang cocok dengan filter.
+            </p>
+          ) : null}
+        </div>
+
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[1100px] text-left">
             <thead className="bg-[#f8f9fc] text-[10px] font-semibold uppercase tracking-wide text-[#4e566c]">
               <tr><th className="px-5 py-3">Nama</th><th className="px-5 py-3">Kode Guru</th><th className="px-5 py-3">Email</th><th className="px-5 py-3">NIP</th><th className="px-5 py-3">Jurusan</th><th className="px-5 py-3">Kelas</th><th className="px-5 py-3">Jam/Mgg</th><th className="px-5 py-3">Status</th></tr>

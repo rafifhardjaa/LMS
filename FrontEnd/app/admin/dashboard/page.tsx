@@ -52,7 +52,7 @@ export default function DashboardPage() {
       <FadeIn>
         <div className="flex flex-col">
           <SlideIn direction="left">
-            <h1 className="text-[26px] font-bold tracking-tight">
+            <h1 className="text-[22px] sm:text-[26px] font-bold tracking-tight">
               Selamat datang, {fullName}!
             </h1>
             <p className="text-sm text-[#4e566c]">

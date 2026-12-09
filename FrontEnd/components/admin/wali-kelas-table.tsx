@@ -205,7 +205,75 @@ export function WaliKelasTable({
         />
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[508px] overflow-y-auto">
+        {pageRows.map((classItem) => {
+          const teacher = classItem.advisorId
+            ? teacherById.get(classItem.advisorId)
+            : null;
+          return (
+            <div
+              key={classItem.id}
+              className="rounded-2xl border border-[#eceef3] bg-white p-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#f4f2ff] text-[#6c5dd3]">
+                    <GraduationCap className="size-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-bold text-[#181c20]">
+                      {classItem.name}
+                    </p>
+                    <p className="text-[10px] text-[#787584]">
+                      Section {classItem.section}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`inline-flex shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${
+                    classItem.isActive
+                      ? "bg-[#e7f6ec] text-[#1a7f3c]"
+                      : "bg-[#eceef3] text-[#4e566c]"
+                  }`}
+                >
+                  {classItem.isActive ? "Aktif" : "Nonaktif"}
+                </span>
+              </div>
+              <p className="mt-2 truncate text-xs font-medium text-[#4e566c]">
+                {classItem.gradeCode ?? classItem.gradeName ?? "-"} •{" "}
+                {classItem.majorCode ?? "-"} {classItem.majorName ?? ""} •{" "}
+                {classItem.studentCount}/{classItem.capacity} siswa
+              </p>
+              <div className="mt-1.5 flex items-center justify-between gap-2">
+                {classItem.advisorName ? (
+                  <p className="min-w-0 truncate text-xs font-semibold text-[#181c20]">
+                    {classItem.advisorName}
+                  </p>
+                ) : (
+                  <span className="inline-flex rounded-full bg-[#fef3c7] px-2 py-1 text-[10px] font-semibold text-[#d97706]">
+                    Belum ditetapkan
+                  </span>
+                )}
+                <span className="shrink-0 text-[11px] text-[#4e566c]">
+                  {teacher?.nomorInduk ?? teacher?.kodeGuru ?? "-"}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+        {!pageRows.length && !loading ? (
+          <p className="px-4 py-10 text-center text-sm text-[#787584]">
+            {error ?? "Tidak ada kelas yang cocok dengan filter."}
+          </p>
+        ) : null}
+        {loading && !pageRows.length ? (
+          <p className="px-4 py-10 text-center text-sm text-[#787584]">
+            Memuat data wali kelas…
+          </p>
+        ) : null}
+      </div>
+
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full min-w-[920px] text-left">
           <thead className="bg-[#f1f4f9]">
             <tr>

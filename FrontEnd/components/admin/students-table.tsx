@@ -186,22 +186,60 @@ export function StudentsTable({ onAddStudent, onPlacement }: StudentsTableProps)
           <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#4e566c]" />
           <input value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Cari nama siswa, NISN, atau kelas" className="h-11 w-full rounded-full bg-[#f1f4f9] pl-11 pr-4 text-sm text-[#181c20] outline-none placeholder:text-[#787584] focus:ring-2 focus:ring-[#6c5dd3]/30" />
         </label>
-        <div className="w-[220px] shrink-0">
+        <div className="w-full shrink-0 lg:w-[220px]">
           <SearchableDropdown value={jurusan} onChange={(v) => { setJurusan(v); setRombel(""); setPage(1); }} options={jurusanOptions} label="Semua Jurusan" />
         </div>
-        <div className="w-[200px] shrink-0">
+        <div className="w-full shrink-0 lg:w-[200px]">
           <SearchableDropdown value={tingkat} onChange={(v) => { setTingkat(v); setRombel(""); setPage(1); }} options={tingkatOptions} label="Semua Tingkat" />
         </div>
-        <div className="w-[150px] shrink-0">
+        <div className="w-full shrink-0 lg:w-[150px]">
           <SearchableDropdown value={rombel} onChange={(v) => { setRombel(v); setPage(1); }} options={rombelOptions} label="Semua Kelas" disabled={loadingFilters} />
         </div>
-        <div className="w-[150px] shrink-0">
+        <div className="w-full shrink-0 lg:w-[150px]">
           <SearchableDropdown value={sso} onChange={(v) => { setSso(v as SsoFilter); setPage(1); }} options={ssoOptions} label="Semua Status" />
         </div>
         <button type="button" onClick={reset} aria-label="Reset filter" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f1f4f9] text-[#4e566c] hover:bg-[#e5deff] hover:text-[#6c5dd3]"><RefreshCw className="size-[18px]" /></button>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[404px] overflow-y-auto">
+        {pageRows.map((s) => (
+          <div
+            key={s.id}
+            className="flex items-start gap-3 rounded-2xl border border-[#eceef3] bg-white p-3"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#f0edff] text-sm font-bold text-[#6c5dd3]">
+              {s.fullName?.charAt(0) ?? "?"}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-2">
+                <p className="min-w-0 truncate text-sm font-semibold text-[#181c20]">
+                  {s.fullName}
+                </p>
+                {s.isActive ? (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200/60 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                    <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" /> Aktif
+                  </span>
+                ) : (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">
+                    Butuh Aktivasi
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5 truncate text-xs text-[#4e566c]">
+                {s.nisn ?? "—"} • {s.majorName ?? "—"} • {s.className ?? "—"}
+              </p>
+              <p className="truncate text-[11px] text-[#787584]">{s.email ?? "—"}</p>
+            </div>
+          </div>
+        ))}
+        {!pageRows.length ? (
+          <p className="px-4 py-10 text-center text-sm text-[#787584]">
+            {error ?? "Tidak ada siswa yang cocok dengan filter."}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full min-w-[820px] text-left">
           <thead className="bg-[#f1f4f9] text-xs font-semibold text-[#181c20]">
             <tr>

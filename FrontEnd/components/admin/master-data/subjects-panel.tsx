@@ -137,7 +137,50 @@ export function SubjectsPanel({
           <SearchableDropdown value={semester} onChange={(v) => { setSemester(v); setPage(1); }} options={semesterOptions} label="Semua semester" />
         </div>
       </div>
-        <div className="overflow-x-auto">
+        <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[516px] overflow-y-auto">
+          {pageRows.map((subject) => (
+            <div
+              key={subject.id}
+              className="rounded-2xl border border-[#eceef3] bg-white p-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <span className="rounded-full bg-[#f0edff] px-2.5 py-1 text-[10px] font-bold text-[#6c5dd3]">
+                  {subject.code}
+                </span>
+                <StatusBadge active={subject.isActive} />
+              </div>
+              <p className="mt-2 text-sm font-semibold text-[#181c20]">
+                {subject.name}
+              </p>
+              {subject.description ? (
+                <p className="mt-0.5 line-clamp-2 text-[11px] text-[#787584]">
+                  {subject.description}
+                </p>
+              ) : null}
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <span
+                  className={`inline-flex rounded-full px-2 py-1 text-[10px] font-semibold ${
+                    subject.majorId
+                      ? "bg-[#f0edff] text-[#4331a8]"
+                      : "bg-[#eceef3] text-[#4e566c]"
+                  }`}
+                >
+                  {subject.majorCode ?? "Umum"}
+                </span>
+                <span className="text-[11px] font-medium text-[#4e566c]">
+                  {subject.gradeCode ?? "—"} • Semester {subject.semester}
+                </span>
+              </div>
+            </div>
+          ))}
+          {pageRows.length === 0 ? (
+            <p className="px-4 py-10 text-center text-sm text-[#787584]">
+              Tidak ada mata pelajaran yang cocok dengan filter.
+            </p>
+          ) : null}
+        </div>
+
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[820px] text-left">
             <thead className="bg-[#f1f4f9]">
               <tr>

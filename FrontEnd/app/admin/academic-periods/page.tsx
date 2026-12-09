@@ -79,7 +79,7 @@ export default function AdminAcademicPeriodsPage() {
     <FadeIn>
       <div className="flex flex-col gap-5">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-tight text-[#181c20]">
+          <h1 className="text-[20px] sm:text-[24px] font-semibold tracking-tight text-[#181c20]">
             Periode Akademik
           </h1>
           <p className="mt-1 text-[13px] text-[#6b7280]">
@@ -183,6 +183,51 @@ export default function AdminAcademicPeriodsPage() {
               Memuat periode akademik…
             </div>
           ) : (
+            <>
+            <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[292px] overflow-y-auto">
+              {periods.map((period) => (
+                <div
+                  key={period.id}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-3"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-bold text-[#1E293B]">
+                      {period.name}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#475569]">
+                      {period.startDate} s.d. {period.endDate}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {period.isActive ? (
+                      <span className="rounded-full bg-[#DCFCE7] px-2.5 py-1 text-[10px] font-bold text-[#15803D]">
+                        Aktif
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-[#F1F5F9] px-2.5 py-1 text-[10px] font-bold text-[#64748B]">
+                        Nonaktif
+                      </span>
+                    )}
+                    {!period.isActive && (
+                      <button
+                        type="button"
+                        onClick={() => handleActivate(period.id)}
+                        className="h-9 rounded-lg border border-[#DCE5EE] px-3 text-[11px] font-bold text-[#475569] transition hover:border-[#6c5dd3]/40 hover:text-[#6c5dd3]"
+                      >
+                        Aktifkan
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+              {periods.length === 0 ? (
+                <p className="px-4 py-10 text-center text-sm text-[#6b7280]">
+                  Belum ada periode akademik.
+                </p>
+              ) : null}
+            </div>
+
+            <div className="hidden lg:block">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-wide text-[#94A3B8]">
@@ -227,6 +272,8 @@ export default function AdminAcademicPeriodsPage() {
                 ))}
               </tbody>
             </table>
+            </div>
+            </>
           )}
         </section>
       </div>
