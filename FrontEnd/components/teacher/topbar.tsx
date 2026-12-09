@@ -32,8 +32,8 @@ export function GuruTopbar() {
   const role = roleLabel(user?.role);
 
   return (
-    <header className="fixed right-0 top-0 z-40 h-16 border-b border-[#EBF0F5] bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64">
-      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="fixed left-0 right-0 top-0 z-40 h-16 border-b border-[#EBF0F5] bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64">
+      <div className="flex h-16 items-center justify-start gap-4 px-4 sm:px-6 lg:justify-between">
         <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#b71422] text-white shadow-[0_4px_14px_rgba(183,20,34,0.3)]">
             <School className="size-[18px]" />
@@ -52,7 +52,7 @@ export function GuruTopbar() {
         </p>
 
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex min-w-0 flex-col text-right">
+          <div className="flex max-w-[120px] min-w-0 flex-col text-right lg:max-w-none">
             <span className="truncate text-xs font-semibold text-[#1e293b]">{fullName}</span>
             <span className="truncate text-[11px] text-[#64748b]">{role}</span>
           </div>
