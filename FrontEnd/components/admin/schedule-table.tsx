@@ -249,7 +249,85 @@ export function ScheduleTable({
           </button>
         </div>
           </div>
-          <div className="overflow-x-auto">
+          <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[636px] overflow-y-auto">
+            {paged.map((s) => {
+              const status = statusPelajaran(s);
+              return (
+                <div
+                  key={s.id}
+                  className="rounded-2xl border border-[#eceef3] bg-white p-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`rounded-lg px-2 py-1 text-[10px] font-bold ${
+                          s.sesi <= 2
+                            ? "bg-[#6c5dd3] text-white"
+                            : s.sesi <= 4
+                              ? "bg-[#e5deff] text-[#4331a8]"
+                              : "bg-[#dae2fd] text-[#131b2e]"
+                        }`}
+                      >
+                        Sesi {s.sesi}
+                      </span>
+                      <div className="flex flex-col">
+                        <span className="text-xs font-bold text-[#181c20]">
+                          {hhmm(s.waktuMulai)} - {hhmm(s.waktuSelesai)}
+                        </span>
+                        <span className="text-[10px] text-[#787584]">{s.hari}</span>
+                      </div>
+                    </div>
+                    <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-bold ${status.className}`}>
+                      <CheckCircle2 className="size-3.5" /> {status.label}
+                    </span>
+                  </div>
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e5deff] text-[10px] font-bold text-[#4331a8]">
+                      {s.gradeCode}
+                    </span>
+                    <div className="flex min-w-0 flex-col">
+                      <span className="truncate text-xs font-bold text-[#181c20]">
+                        {s.className}
+                      </span>
+                      <span className="truncate text-[10px] text-[#787584]">
+                        {s.majorName ?? s.majorCode}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 flex-col">
+                      <span className="truncate text-[11px] font-semibold text-[#6c5dd3]">
+                        {s.subjectName}
+                      </span>
+                      <span className="text-[10px] text-[#4e566c]">
+                        {s.majorCode} • {s.gradeCode}
+                      </span>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#f1f4f9] px-2.5 py-1 text-[10px] font-semibold text-[#4e566c]">
+                      <Timer className="size-3.5" /> {s.durasi} Menit
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+            {loading && paged.length === 0 ? (
+              <p className="px-4 py-10 text-center text-sm text-[#787584]">
+                Memuat data jadwal pelajaran…
+              </p>
+            ) : null}
+            {!loading && error && paged.length === 0 ? (
+              <p className="px-4 py-10 text-center text-sm text-[#b91c1c]">
+                {error}
+              </p>
+            ) : null}
+            {!loading && !error && paged.length === 0 ? (
+              <p className="px-4 py-10 text-center text-sm text-[#787584]">
+                Tidak ada sesi yang cocok dengan filter.
+              </p>
+            ) : null}
+          </div>
+
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[900px] text-left">
               <thead className="bg-[#f1f4f9] text-[11px] font-semibold uppercase tracking-wider text-[#4e566c]">
                 <tr>

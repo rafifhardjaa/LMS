@@ -1,5 +1,6 @@
 "use client";
 
+import { Menu } from "lucide-react";
 import { useAuthStore } from "@/lib/store/auth-store";
 
 function roleLabel(role: string | undefined): string {
@@ -24,18 +25,32 @@ function initials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-export function AdminTopbar() {
+export function AdminTopbar({
+  onMenuClick,
+}: {
+  onMenuClick?: () => void;
+}) {
   const user = useAuthStore((state) => state.user);
   const fullName = user?.full_name?.trim() || "Admin";
   const avatarUrl = user?.avatar_url ?? null;
   const role = roleLabel(user?.role);
 
   return (
-    <header className="fixed left-64 right-0 top-0 z-40 h-16 border-b border-[#eef0f5] bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
-      <div className="flex h-16 items-center justify-between gap-4 px-6">
-        <p className="min-w-0 truncate text-sm font-semibold text-[#1e293b]">
+    <header className="fixed right-0 top-0 z-40 h-16 border-b border-[#eef0f5] bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64">
+      <div className="flex h-16 items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onMenuClick}
+            aria-label="Buka menu navigasi"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg text-[#1e293b] transition hover:bg-[#f4f2ff] lg:hidden"
+          >
+            <Menu className="size-5" />
+          </button>
+          <p className="min-w-0 truncate text-[13px] font-semibold text-[#1e293b] sm:text-sm">
           LMS - Admin Workspace
-        </p>
+          </p>
+        </div>
 
         <div className="flex min-w-0 items-center gap-3">
           <div className="hidden min-w-0 flex-col text-right sm:flex">

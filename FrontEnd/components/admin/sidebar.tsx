@@ -52,7 +52,7 @@ function initials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-export function Sidebar() {
+export function Sidebar({ mobileDrawer = false }: { mobileDrawer?: boolean }) {
   const pathname = usePathname();
   const handleLogout = useLogout();
   const user = useAuthStore((state) => state.user);
@@ -60,7 +60,9 @@ export function Sidebar() {
   const avatarUrl = user?.avatar_url ?? null;
   return (
     <aside
-      className="fixed left-0 top-0 z-[70] flex h-screen w-64 flex-col justify-between bg-white shadow-[0_1px_12px_rgba(0,0,0,0.03)]"
+      className={`fixed left-0 top-0 z-[70] h-screen flex-col justify-between bg-white shadow-[0_1px_12px_rgba(0,0,0,0.03)] ${
+        mobileDrawer ? "flex w-72 lg:hidden" : "hidden w-64 lg:flex"
+      }`}
     >
       <div className="flex flex-col flex-1 overflow-y-auto px-4 pt-5 gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {/* Brand */}
