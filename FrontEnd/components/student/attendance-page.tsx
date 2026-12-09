@@ -186,7 +186,7 @@ export function AttendancePage() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-5 p-3 sm:p-4 lg:hidden">
+            <div className="flex flex-col gap-5 p-3 sm:p-4 lg:hidden max-h-[420px] overflow-y-auto">
               {groupByMonth(filteredDays).map(([month, days]) => (
                 <div key={month}>
                   <p className="px-1 text-[11px] font-extrabold uppercase tracking-wide text-[#0d5c52]">
