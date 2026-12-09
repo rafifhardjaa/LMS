@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import moment from "moment";
 import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
@@ -501,7 +502,7 @@ export function StudentCourseDetail({
           </FadeIn>
         ) : course ? (
           <div key="content" className="flex flex-col items-start gap-4 lg:flex-row">
-            <SlideIn direction="left" className="w-full lg:w-72">
+            <SlideIn direction="left" className="hidden w-full lg:block lg:w-72">
               <CourseSidebar
                 subjectName={course.subjectName}
                 classLabel={classLabel}
@@ -513,6 +514,77 @@ export function StudentCourseDetail({
                 accent="student"
               />
             </SlideIn>
+
+            {/* shortcut: native select menggantikan picker bottom-sheet FigCraft; upgrade ke sheet bila pertemuan > 8 */}
+            <div className="flex w-full flex-col gap-3 lg:hidden">
+              <Link
+                href="/student/module-course"
+                className="inline-flex w-fit items-center rounded-full border border-[#cee8e1] bg-white px-3 py-1.5 text-[12px] font-bold text-[#0d5c52]"
+              >
+                ← Kembali
+              </Link>
+              <div>
+                <h2 className="text-[18px] font-extrabold tracking-tight text-[#1E293B]">
+                  {course.subjectName} - {classLabel}
+                </h2>
+                {course.majorName ? (
+                  <p className="mt-0.5 text-[12px] text-[#64748B]">
+                    {course.majorName}
+                  </p>
+                ) : null}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedKey("info")}
+                  aria-pressed={selectedKey === "info"}
+                  className={`rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors ${
+                    selectedKey === "info"
+                      ? "border-transparent bg-[#0d5c52] text-white"
+                      : "border-[#cee8e1] bg-white text-[#536360]"
+                  }`}
+                >
+                  Info
+                </button>
+                <select
+                  aria-label="Pilih pertemuan"
+                  value={selectedMeeting ? selectedKey : ""}
+                  disabled={meetings.length === 0}
+                  onChange={(event) => {
+                    if (event.target.value) setSelectedKey(event.target.value);
+                  }}
+                  className={`rounded-full border px-3 py-1.5 text-[12px] font-bold outline-none transition-colors ${
+                    selectedMeeting
+                      ? "border-transparent bg-[#0d5c52] text-white"
+                      : "border-[#cee8e1] bg-white text-[#536360]"
+                  } disabled:opacity-50`}
+                >
+                  <option value="" disabled>
+                    Pertemuan ▾
+                  </option>
+                  {meetings.map((meeting) => (
+                    <option
+                      key={meeting.id}
+                      value={`Pertemuan ${meeting.meetingNumber}`}
+                    >
+                      Pertemuan {meeting.meetingNumber}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setSelectedKey("peserta")}
+                  aria-pressed={selectedKey === "peserta"}
+                  className={`rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors ${
+                    selectedKey === "peserta"
+                      ? "border-transparent bg-[#0d5c52] text-white"
+                      : "border-[#cee8e1] bg-white text-[#536360]"
+                  }`}
+                >
+                  Peserta {students.length}
+                </button>
+              </div>
+            </div>
 
             <AnimatePresence mode="wait">
               <motion.div

@@ -88,7 +88,7 @@ export function AttendanceDayDialog({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Presensi ${formattedDate}`}
-        className="inline-flex h-7 items-center gap-1 rounded-lg border border-[#CEE8E1] bg-[#F8FAFC] px-2 text-[10px] font-bold text-[#0d5c52] transition hover:border-[#0d5c52]/40 hover:bg-[#edf7f4]"
+        className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-[#CEE8E1] bg-[#F8FAFC] px-3 text-[11px] font-bold text-[#0d5c52] transition hover:border-[#0d5c52]/40 hover:bg-[#edf7f4] lg:h-7 lg:px-2 lg:text-[10px]"
       >
         <ClipboardCheck className="size-3" />
         Presensi

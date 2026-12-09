@@ -344,8 +344,63 @@ export function StudentTranscripts() {
                 </div>
               </div>
 
+              {/* Mobile grade cards */}
+              <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden">
+                {gradesLoading ? (
+                  <p className="px-4 py-8 text-center text-[12px] text-[#536360]">
+                    Memuat transkrip…
+                  </p>
+                ) : gradesError ? (
+                  <p className="px-4 py-8 text-center text-[12px] text-[#b91c1c]">
+                    {gradesError}
+                  </p>
+                ) : rows.length === 0 ? (
+                  <p className="px-4 py-8 text-center text-[12px] text-[#536360]">
+                    Belum ada nilai mapel untuk siswa ini.
+                  </p>
+                ) : (
+                  rows.map((s, i) => (
+                    <div
+                      key={`mobile-${s.name}-${i}`}
+                      className="rounded-2xl border border-[#cee8e1]/60 bg-white p-3"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[13px] font-bold text-[#0d5c52]">
+                            {s.name}
+                          </p>
+                          <p className="mt-0.5 truncate text-[11px] text-[#536360]">
+                            {s.teacher}
+                          </p>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <p className="text-[18px] font-extrabold leading-none text-[#0d5c52]">
+                            {formatScore(s.final)}
+                          </p>
+                          <p className="mt-1 text-[9px] font-semibold uppercase tracking-wide text-[#94A3B8]">
+                            Nilai Akhir
+                          </p>
+                        </div>
+                      </div>
+                      <p className="mt-2.5 text-[11px] font-medium text-[#475569]">
+                        JP {s.jp} • Tugas {formatScore(s.tugas)} • Kuis{" "}
+                        {formatScore(s.kuis)}
+                      </p>
+                      <p className="mt-1 text-[11px] font-medium text-[#475569]">
+                        UTS {formatScore(s.uts)} • UAS {formatScore(s.uas)}
+                      </p>
+                      <span className="mt-2.5 inline-flex rounded-full bg-[#dff9f2] px-2.5 py-1 text-[10px] font-bold text-[#0d5c52]">
+                        {s.predicate === "-"
+                          ? "-"
+                          : `${s.predicate} (${s.predicateNote})`}
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
+
               {/* Table */}
-              <div className="overflow-x-auto">
+              <div className="hidden overflow-x-auto lg:block">
                 <table className="w-full text-left text-[12px] min-w-[900px]">
                   <thead className="bg-[#d9f3ed] text-[#3f4946] text-[11px] font-semibold uppercase tracking-wider">
                     <tr>

@@ -50,6 +50,7 @@ export function Schedule() {
   const [rows, setRows] = useState<JadwalPelajaran[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -130,6 +131,14 @@ export function Schedule() {
     return map;
   }, [rows]);
 
+  const todayName = moment().locale("id").format("dddd");
+  const effectiveDay =
+    selectedDay && days.includes(selectedDay)
+      ? selectedDay
+      : days.includes(todayName)
+        ? todayName
+        : days[0];
+
   const classNameLabel =
     rows.find((row) => row.className)?.className ||
     user?.kelas?.trim() ||
@@ -188,7 +197,65 @@ export function Schedule() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="bg-gradient-to-b from-[#0d5c52] to-[#071f1c] px-4 py-4 lg:hidden">
+          <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {days.map((day) => (
+              <button
+                key={day}
+                type="button"
+                onClick={() => setSelectedDay(day)}
+                aria-pressed={effectiveDay === day}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-bold transition-colors ${
+                  effectiveDay === day
+                    ? "bg-white text-[#0d5c52]"
+                    : "bg-white/15 text-white"
+                }`}
+              >
+                {day}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-3 flex flex-col gap-2">
+            {SESSION_TEMPLATE.map((slot, index) => {
+              if (slot.type === "break") {
+                return (
+                  <div
+                    key={`mobile-break-${index}`}
+                    className="flex items-center justify-between rounded-xl bg-[#FFF4D6] px-3 py-2"
+                  >
+                    <span className="font-mono text-[11px] font-semibold tabular-nums text-[#6E5716]">
+                      {slot.time}
+                    </span>
+                    <span className="text-[12px] font-bold text-[#6E5716]">
+                      {slot.label}
+                    </span>
+                  </div>
+                );
+              }
+
+              const items =
+                cells.get(`${effectiveDay}|${slot.sesi}`) ?? [];
+              return (
+                <div
+                  key={`mobile-${slot.sesi}`}
+                  className="flex items-center justify-between gap-3 rounded-xl bg-white/10 px-3 py-2"
+                >
+                  <span className="shrink-0 font-mono text-[11px] font-semibold tabular-nums text-[#BFE3DC]">
+                    {sessionLabel(rows, slot.sesi, slot.fallback)}
+                  </span>
+                  <span className="text-right text-[12px] font-bold text-white">
+                    {items.length > 0
+                      ? items.map((item) => item.subjectName).join(", ")
+                      : "—"}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[900px] border-collapse text-center">
             <thead>
               <tr>
@@ -282,7 +349,7 @@ export function Schedule() {
             </p>
           </div>
         ) : (
-          <p className="border-t border-black px-5 py-2 text-right text-[11px] font-medium text-black sm:hidden">
+          <p className="hidden border-t border-black px-5 py-2 text-right text-[11px] font-medium text-black">
             Geser untuk melihat hari lain
           </p>
         )}

@@ -420,7 +420,7 @@ export function StudentChat() {
 
   if (loading) {
     return (
-      <div className="flex h-[calc(100dvh-152px)] min-h-[560px] items-center justify-center rounded-[20px] border border-[#cee8e1] bg-white shadow-sm">
+      <div className="flex h-[calc(100dvh-196px)] min-h-[420px] lg:h-[calc(100dvh-152px)] lg:min-h-[560px] items-center justify-center rounded-[20px] border border-[#cee8e1] bg-white shadow-sm">
         <div className="flex items-center gap-2 text-[13px] font-semibold text-[#64748B]">
           <Loader2 className="size-5 animate-spin text-[#0d5c52]" />
           Memuat kontak chat...
@@ -431,7 +431,7 @@ export function StudentChat() {
 
   if (error) {
     return (
-      <div className="flex h-[calc(100dvh-152px)] min-h-[560px] items-center justify-center rounded-[20px] border border-[#FECACA] bg-white px-6 text-center shadow-sm">
+      <div className="flex h-[calc(100dvh-196px)] min-h-[420px] lg:h-[calc(100dvh-152px)] lg:min-h-[560px] items-center justify-center rounded-[20px] border border-[#FECACA] bg-white px-6 text-center shadow-sm">
         <div>
           <AlertCircle className="mx-auto size-8 text-[#b91c1c]" />
           <p className="mt-3 text-[13px] font-bold text-[#071f1c]">
@@ -447,7 +447,7 @@ export function StudentChat() {
 
   if (conversations.length === 0) {
     return (
-      <div className="flex h-[calc(100dvh-152px)] min-h-[560px] items-center justify-center rounded-[20px] border border-[#cee8e1] bg-white px-6 text-center shadow-sm">
+      <div className="flex h-[calc(100dvh-196px)] min-h-[420px] lg:h-[calc(100dvh-152px)] lg:min-h-[560px] items-center justify-center rounded-[20px] border border-[#cee8e1] bg-white px-6 text-center shadow-sm">
         <div>
           <Users className="mx-auto size-9 text-[#CBD5E1]" />
           <p className="mt-3 text-[13px] font-bold text-[#071f1c]">
@@ -462,7 +462,7 @@ export function StudentChat() {
   }
 
   return (
-    <div className="h-[calc(100dvh-152px)] min-h-[560px] overflow-hidden rounded-[20px] border border-[#A7D8CA] bg-[#F7FCFA] shadow-[0_2px_8px_-2px_rgba(7,31,28,0.05)]">
+    <div className="h-[calc(100dvh-196px)] min-h-[420px] lg:h-[calc(100dvh-152px)] lg:min-h-[560px] overflow-hidden rounded-[20px] border border-[#A7D8CA] bg-[#F7FCFA] shadow-[0_2px_8px_-2px_rgba(7,31,28,0.05)]">
       <div className="grid h-full min-h-0 min-w-0 grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)]">
         <div
           className={`min-h-0 min-w-0 w-full overflow-hidden border-r border-[#A7D8CA] bg-[#F0FDFA] lg:flex ${
