@@ -47,7 +47,62 @@ export function CourseTable({ rows }: CourseTableProps) {
         </span>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[512px] overflow-y-auto">
+        {sorted.map((row, index) => {
+          const isToday = row.hari === todayName;
+          return (
+            <motion.div
+              key={row.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: Math.min(index * 0.04, 0.4) }}
+              style={{ backgroundColor: ROW_BG[index % 3] }}
+              className={`rounded-2xl border p-3 ${
+                isToday ? "border-[#b7e831]" : "border-transparent"
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[13px] font-bold text-[#1E293B]">
+                    {row.subjectName}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-[#64748B]">
+                    {row.className || "-"}
+                    {row.majorName ? ` • ${row.majorName}` : ""}
+                  </p>
+                </div>
+                {isToday ? (
+                  <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[9px] font-bold text-[#7A941F]">
+                    Hari ini
+                  </span>
+                ) : null}
+              </div>
+              <div className="mt-2.5 flex items-center justify-between gap-2">
+                <p className="text-[11px] font-medium text-[#475569]">
+                  {row.hari} •{" "}
+                  <span className="font-mono tabular-nums">
+                    {formatTime(row.waktuMulai)} - {formatTime(row.waktuSelesai)}
+                  </span>
+                  {row.durasi ? ` • ${row.durasi} mnt` : ""}
+                </p>
+                <Link
+                  href={`/teacher/modul-course/${row.classId}--${row.subjectId}`}
+                  className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border bg-white px-2.5 text-[10px] font-bold transition ${
+                    isToday
+                      ? "border-[#b7e831] text-[#7A941F]"
+                      : "border-[#DCE5EE] text-[#475569]"
+                  }`}
+                >
+                  <Eye className="size-3.5" />
+                  Lihat detail
+                </Link>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full min-w-[640px] border-collapse text-left">
           <thead>
             <tr className="bg-[#F8FAFC] text-[9px] font-bold uppercase tracking-[0.05em] text-[#94A3B8]">

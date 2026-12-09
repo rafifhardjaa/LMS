@@ -1,5 +1,6 @@
 "use client";
 
+import { School } from "lucide-react";
 import { useAuthStore } from "@/lib/store/auth-store";
 
 function roleLabel(role: string | undefined): string {
@@ -31,14 +32,27 @@ export function GuruTopbar() {
   const role = roleLabel(user?.role);
 
   return (
-    <header className="fixed left-64 right-0 top-0 z-40 h-16 border-b border-[#EBF0F5] bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
-      <div className="flex h-16 items-center justify-between gap-4 px-6">
-        <p className="min-w-0 truncate text-sm font-semibold text-[#1e293b]">
+    <header className="fixed right-0 top-0 z-40 h-16 border-b border-[#EBF0F5] bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64">
+      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#b71422] text-white shadow-[0_4px_14px_rgba(183,20,34,0.3)]">
+            <School className="size-[18px]" />
+          </span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-[13px] font-semibold leading-tight text-[#1e293b]">
+              SiManis
+            </span>
+            <span className="truncate text-[8px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
+              Workspace Guru
+            </span>
+          </span>
+        </div>
+        <p className="hidden min-w-0 truncate text-sm font-semibold text-[#1e293b] lg:block">
           LMS - Teacher Workspace
         </p>
 
         <div className="flex min-w-0 items-center gap-3">
-          <div className="hidden min-w-0 flex-col text-right sm:flex">
+          <div className="flex min-w-0 flex-col text-right">
             <span className="truncate text-xs font-semibold text-[#1e293b]">{fullName}</span>
             <span className="truncate text-[11px] text-[#64748b]">{role}</span>
           </div>

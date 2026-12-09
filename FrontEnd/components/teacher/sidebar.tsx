@@ -57,7 +57,7 @@ export function GuruSidebar() {
   const handleLogout = useLogout();
   const pathname = usePathname();
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-white z-50 flex flex-col justify-between py-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <aside className="fixed left-0 top-0 h-full w-64 bg-white z-50 hidden flex-col justify-between py-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex">
       <div className="flex flex-col w-full">
         <div className="flex items-center gap-3 px-4 mb-6">
           <div className="w-10 h-10 rounded-xl bg-[#FFEBEB] flex items-center justify-center relative shadow-[0_1px_8px_rgba(0,0,0,0.04)] flex-shrink-0">

@@ -109,7 +109,7 @@ export function CourseCards() {
           <StaggerChildren
             staggerDelay={0.06}
             delayChildren={0.05}
-            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 max-h-[620px] overflow-y-auto pr-1 lg:max-h-none lg:overflow-visible"
           >
             {loading
               ? Array.from({ length: 8 }).map((_, i) => (
