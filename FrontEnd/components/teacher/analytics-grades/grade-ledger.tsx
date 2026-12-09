@@ -217,7 +217,172 @@ export function GradeLedger({
             </div>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden">
+            {visibleStudents.map((student, index) => {
+              const status = getStudentStatus(student);
+              const isEditing = editingId === student.id;
+              return (
+                <motion.div
+                  key={student.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: Math.min(index * 0.03, 0.45),
+                  }}
+                  className={cn(
+                    "rounded-2xl border border-[#E2E8F0] bg-white p-3",
+                    status.tone === "danger" && "border-[#F3C4C4] bg-[#FFFBFB]",
+                  )}
+                >
+                  <div className="flex items-start gap-2.5">
+                    <span
+                      className={cn(
+                        "flex size-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                        student.avatarClassName,
+                      )}
+                    >
+                      {student.initials}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[13px] font-bold text-[#1E293B]">
+                        {student.name}
+                      </p>
+                      <p className="truncate font-mono text-[10px] font-medium text-[#94A3B8]">
+                        {student.nisn}
+                      </p>
+                    </div>
+                    <span
+                      className={cn(
+                        "shrink-0 text-right text-[9px] font-bold leading-3",
+                        status.className,
+                      )}
+                    >
+                      {status.label}
+                    </span>
+                  </div>
+
+                  <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#F1F5F9] pt-2.5">
+                    {isEditing ? (
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          ref={scoreInputRef}
+                          type="number"
+                          inputMode="decimal"
+                          min={0}
+                          max={100}
+                          step={0.1}
+                          value={draftScore}
+                          onChange={(event) =>
+                            setDraftScore(event.target.value)
+                          }
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter") {
+                              event.preventDefault();
+                              void saveEditing(student);
+                            }
+                            if (event.key === "Escape") {
+                              event.preventDefault();
+                              cancelEditing();
+                            }
+                          }}
+                          disabled={savingId === student.id}
+                          aria-label={`Nilai ${student.name}`}
+                          className="h-9 w-16 rounded-md border border-[#F3C6C3] bg-white px-1 text-center font-mono text-[12px] font-bold tabular-nums text-[#1E293B] outline-none transition focus:border-[#b71422] focus:ring-2 focus:ring-[#b71422]/15 disabled:opacity-50"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => void saveEditing(student)}
+                          disabled={savingId === student.id}
+                          title="Simpan nilai"
+                          aria-label={`Simpan nilai ${student.name}`}
+                          className="flex size-9 items-center justify-center rounded-lg bg-[#b71422] text-white transition hover:bg-[#9e101d] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {savingId === student.id ? (
+                            <Loader2 className="size-4 animate-spin" />
+                          ) : (
+                            <Check className="size-4" />
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={cancelEditing}
+                          disabled={savingId === student.id}
+                          title={`Batal mengubah nilai ${student.name}`}
+                          aria-label={`Batal mengubah nilai ${student.name}`}
+                          className="flex size-9 items-center justify-center rounded-lg text-[#94A3B8] transition hover:bg-[#FFEBEB] hover:text-[#b71422] disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <X className="size-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <span
+                        className={cn(
+                          "font-mono text-[16px] font-bold tabular-nums",
+                          student.nilai === null
+                            ? "text-[#94A3B8]"
+                            : status.tone === "success"
+                              ? "text-[#15803D]"
+                              : "text-[#b71422]",
+                        )}
+                      >
+                        {student.nilai === null
+                          ? "—"
+                          : student.nilai.toFixed(1)}
+                      </span>
+                    )}
+
+                    <div className="flex items-center gap-1">
+                      {!isEditing ? (
+                        <button
+                          type="button"
+                          title={
+                            student.submissionId
+                              ? `${student.nilai === null ? "Input" : "Perbarui"} nilai ${student.name}`
+                              : "Siswa belum mengumpulkan tugas"
+                          }
+                          aria-label={
+                            student.submissionId
+                              ? `${student.nilai === null ? "Input" : "Perbarui"} nilai ${student.name}`
+                              : "Siswa belum mengumpulkan tugas"
+                          }
+                          onClick={() => startEditing(student)}
+                          disabled={!student.submissionId || savingId !== null}
+                          className="flex size-9 items-center justify-center rounded-lg text-[#94A3B8] transition hover:bg-[#FFEBEB] hover:text-[#b71422] disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <PencilLine className="size-4" />
+                        </button>
+                      ) : null}
+                      {student.fileUrl ? (
+                        <a
+                          href={student.fileUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={`Lihat berkas ${student.fileName || student.name}`}
+                          aria-label={`Lihat berkas ${student.fileName || student.name}`}
+                          className="flex size-9 items-center justify-center rounded-lg text-[#94A3B8] transition hover:bg-[#E0F2FE] hover:text-[#006398]"
+                        >
+                          <Eye className="size-4" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          title="Siswa belum mengumpulkan berkas"
+                          aria-label="Berkas belum tersedia"
+                          className="flex size-9 items-center justify-center rounded-lg text-[#94A3B8] transition disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          <Eye className="size-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
               <colgroup>
                 <col className="w-[7%]" />

@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import { GuruSidebar } from "@/components/teacher/sidebar";
 import { GuruTopbar } from "@/components/teacher/topbar";
+import { TeacherBottomNav } from "@/components/teacher/bottom-nav";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,10 +26,13 @@ export default function GuruLayout({
       </div>
 
       <GuruSidebar />
-      <div className="min-h-screen flex flex-col relative z-10 pl-64">
+      <div className="min-h-screen flex flex-col relative z-10 lg:pl-64">
         <GuruTopbar />
-        <main className="w-full flex-1 pt-16 px-6 pb-6">{children}</main>
+        <main className="w-full flex-1 pt-16 px-4 pb-24 sm:px-6 lg:pb-6">
+          {children}
+        </main>
       </div>
+      <TeacherBottomNav />
     </div>
   );
 }

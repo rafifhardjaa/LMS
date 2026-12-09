@@ -78,7 +78,45 @@ export function PesertaTable({
           ))}
         </div>
       ) : (
-        <div className="overflow-x-auto">
+        <>
+        <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[308px] overflow-y-auto">
+          {students.map((student, index) => (
+            <motion.div
+              key={student.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.3,
+                delay: Math.min(index * 0.03, 0.45),
+              }}
+              style={{ backgroundColor: ROW_BG[index % 3] }}
+              className="flex items-center gap-2.5 rounded-2xl border border-transparent p-3"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#E2E8F0] text-[#64748B]">
+                <UserRound className="size-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[12px] font-bold text-[#1E293B]">
+                  {student.fullName}
+                </p>
+                <p className="truncate text-[10px] font-medium text-[#64748B]">
+                  {student.nomorInduk ?? "—"} • {student.jenisKelamin ?? "—"}
+                </p>
+              </div>
+              <span
+                className={`inline-flex h-6 shrink-0 items-center rounded-full px-2.5 text-[9px] font-bold ${
+                  student.isActive
+                    ? "bg-[#EDFFF6] text-[#1E7A45]"
+                    : "bg-[#F1F5F9] text-[#94A3B8]"
+                }`}
+              >
+                {student.isActive ? "Aktif" : "Nonaktif"}
+              </span>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="bg-[#F8FAFC] text-[9px] font-bold uppercase tracking-[0.05em] text-[#94A3B8]">
@@ -140,6 +178,7 @@ export function PesertaTable({
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       {!loading && !error && students.length === 0 && (

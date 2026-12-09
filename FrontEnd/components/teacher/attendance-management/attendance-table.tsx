@@ -75,7 +75,88 @@ export function AttendanceTable({
           transition={{ duration: 0.3 }}
           className="bg-white"
         >
-          <div className="overflow-x-auto">
+          <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[636px] overflow-y-auto">
+            {students.map((student, index) => (
+              <motion.div
+                key={student.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.3,
+                  delay: Math.min(index * 0.03, 0.45),
+                }}
+                className={cn(
+                  "rounded-2xl border border-[#E2E8F0] bg-white p-3",
+                  student.status === "sakit" && "border-[#FDE68A] bg-[#FEF3C7]/10",
+                  student.status === "izin" && "border-[#BAE6FD] bg-[#E0F2FE]/10",
+                  student.status === "alpa" && "border-[#FECACA] bg-[#FEE2E2]/10",
+                )}
+              >
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={cn(
+                      "flex size-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold",
+                      student.avatarClassName,
+                    )}
+                  >
+                    {student.initials}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[13px] font-bold text-[#1E293B]">
+                      {student.name}
+                    </p>
+                    <p className="truncate font-mono text-[10px] font-medium text-[#94A3B8]">
+                      {student.nisn} • {student.gender}
+                    </p>
+                  </div>
+                  <span className="shrink-0 text-[10px] font-bold text-[#94A3B8]">
+                    {index + 1}
+                  </span>
+                </div>
+
+                <div className="mt-2.5 flex items-center gap-1 rounded-lg bg-[#EFF4FF] p-1">
+                  {(
+                    ["hadir", "sakit", "izin", "alpa"] as AttendanceStatus[]
+                  ).map((status) => {
+                    const isActive = student.status === status;
+                    return (
+                      <button
+                        key={status}
+                        type="button"
+                        aria-pressed={isActive}
+                        aria-label={`${student.name}: ${status}`}
+                        onClick={() => onStatusChange(student.id, status)}
+                        className={cn(
+                          "flex h-9 flex-1 items-center justify-center rounded text-[11px] font-bold transition",
+                          isActive
+                            ? statusButtonStyles[status].active
+                            : cn(
+                                "text-[#94A3B8]",
+                                statusButtonStyles[status].hover,
+                              ),
+                        )}
+                      >
+                        {status.charAt(0).toUpperCase()}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <input
+                  type="text"
+                  value={student.note === "-" ? "" : student.note}
+                  onChange={(event) =>
+                    onNoteChange(student.id, event.target.value)
+                  }
+                  placeholder="Catatan opsional"
+                  aria-label={`Catatan ${student.name}`}
+                  className="mt-2 h-10 w-full rounded-lg border border-[#DCE5EE] bg-white px-2.5 text-[12px] text-[#1E293B] outline-none transition focus:border-[#b71422] focus:ring-2 focus:ring-[#b71422]/15"
+                />
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
               <colgroup>
               <col className="w-[5%]" />

@@ -80,7 +80,88 @@ export function GradingManagementTable({
         </button>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden">
+        {visibleRows.map((item, index) => {
+          const FileIcon = item.fileIcon;
+          const status = statusStyles[item.status];
+          return (
+            <div
+              key={item.id}
+              className="rounded-2xl border border-[#E2E8F0] bg-white p-3"
+            >
+              <div className="flex items-start gap-2.5">
+                <span
+                  className={`flex size-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${item.avatarClassName}`}
+                >
+                  {item.initials}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-bold text-[#1E293B]">
+                    {item.name}
+                  </p>
+                  <p className="truncate text-[10px] font-medium text-[#94A3B8]">
+                    {item.nisn} • {item.className}
+                  </p>
+                </div>
+                <span
+                  className={`shrink-0 text-[10px] font-semibold ${status.className}`}
+                >
+                  {status.label}
+                </span>
+              </div>
+
+              <p className="mt-2 truncate text-[12px] font-semibold text-[#1E293B]">
+                {item.taskTitle}
+              </p>
+              <p className="truncate text-[10px] font-medium text-[#94A3B8]">
+                {item.subject}
+              </p>
+
+              <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[#F1F5F9] pt-2.5">
+                <span className="flex min-w-0 items-center gap-1.5 text-[12px] font-semibold text-[#475569]">
+                  <FileIcon
+                    className={`size-3.5 shrink-0 ${item.fileIconClassName}`}
+                  />
+                  <span className="truncate">{item.fileName}</span>
+                </span>
+                <span
+                  className={`inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold ${
+                    item.submittedAtTone === "urgent"
+                      ? "text-[#b71422]"
+                      : "text-[#475569]"
+                  }`}
+                >
+                  <Clock3 className="size-3 shrink-0" />
+                  {item.submittedAt}
+                </span>
+                <a
+                  href={item.fileUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={`Unduh ${item.fileName}`}
+                  aria-label={`Unduh ${item.fileName}`}
+                  className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#64748B] transition hover:bg-[#E8F4FB] hover:text-[#006398]"
+                >
+                  <Download className="size-4" />
+                </a>
+              </div>
+            </div>
+          );
+        })}
+        {rows.length === 0 ? (
+          <div className="px-4 py-10 text-center">
+            <p className="text-xs font-semibold text-[#334155]">
+              Belum ada pengumpulan untuk tugas ini
+            </p>
+            <p className="mt-1 text-[10px] text-[#94A3B8]">
+              Pengumpulan siswa akan tampil di sini setelah mereka
+              mengumpulkan berkas.
+            </p>
+          </div>
+        ) : null}
+      </div>
+
+      <div className="hidden overflow-x-auto lg:block">
         <table className="w-full min-w-[980px] table-fixed border-collapse text-left">
           <colgroup>
             <col className="w-[80px]" />
