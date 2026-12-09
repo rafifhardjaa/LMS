@@ -186,7 +186,59 @@ export function AttendancePage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="flex flex-col gap-5 p-3 sm:p-4 lg:hidden">
+              {groupByMonth(filteredDays).map(([month, days]) => (
+                <div key={month}>
+                  <p className="px-1 text-[11px] font-extrabold uppercase tracking-wide text-[#0d5c52]">
+                    {month}
+                  </p>
+                  <div className="mt-2 flex flex-col gap-2.5">
+                    {days.map((day) => (
+                      <div
+                        key={day.date}
+                        className="flex items-start gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-3"
+                      >
+                        <div className="flex w-11 shrink-0 flex-col items-center rounded-xl bg-[#edf7f4] px-1 py-2">
+                          <span className="text-[16px] font-extrabold leading-none text-[#0d5c52]">
+                            {moment(day.date, "YYYY-MM-DD").locale("id").format("DD")}
+                          </span>
+                          <span className="mt-1 text-[9px] font-semibold text-[#536360]">
+                            {day.day}
+                          </span>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            {day.status ? (
+                              <span
+                                className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${STATUS_STYLES[day.status]}`}
+                              >
+                                {STATUS_LABELS[day.status]}
+                              </span>
+                            ) : (
+                              <span className="text-[12px] font-semibold text-[#94A3B8]">
+                                Belum tercatat
+                              </span>
+                            )}
+                            <AttendanceDayDialog day={day} onSaved={refreshRecap} />
+                          </div>
+                          <p className="mt-1.5 truncate text-[12px] font-medium text-[#475569]">
+                            {formatDate(day.date)}
+                            {day.note ? ` • ${day.note}` : ""}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {filteredDays.length === 0 ? (
+                <p className="rounded-xl bg-[#F8FAFC] px-3 py-6 text-center text-[12px] font-medium text-[#94A3B8]">
+                  Belum ada data presensi pada filter ini.
+                </p>
+              ) : null}
+            </div>
+
+            <div className="hidden overflow-x-auto lg:block">
               <table className="w-full min-w-[640px] border-collapse text-left">
                 <thead>
                   <tr className="bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-wide text-[#475569]">

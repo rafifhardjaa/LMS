@@ -56,7 +56,7 @@ export function MuridSidebar() {
   const user = useAuthStore((state) => state.user);
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-white z-50 flex flex-col justify-between py-6 px-6 border-r border-[#cee8e1]/60 shadow-[0_1px_8px_rgba(7,31,28,0.03)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <aside className="fixed left-0 top-0 h-full w-64 bg-white z-50 hidden flex-col justify-between py-6 px-6 border-r border-[#cee8e1]/60 shadow-[0_1px_8px_rgba(7,31,28,0.03)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex">
       <div className="flex flex-1 min-h-0 flex-col gap-8 w-full">
         <motion.div
           initial={{ opacity: 0, x: -16 }}

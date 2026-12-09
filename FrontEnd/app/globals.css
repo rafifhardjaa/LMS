@@ -4,6 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
