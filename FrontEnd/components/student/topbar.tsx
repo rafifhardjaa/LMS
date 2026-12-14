@@ -12,11 +12,11 @@ export function MuridTopbar() {
 
   return (
     <header className="fixed left-0 top-0 right-0 z-40 h-20 bg-white/90 backdrop-blur-xl border-b border-[#cee8e1]/60 shadow-[0_1px_8px_rgba(7,31,28,0.03)] lg:left-64">
-      <div className="h-20 w-full px-4 sm:px-6 flex items-center justify-start gap-3 sm:gap-6 lg:justify-between">
+      <div className="h-20 w-full px-4 sm:px-6 flex items-center justify-start gap-3 min-[400px]:justify-between sm:gap-6">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0d5c52] text-white shadow-[0_4px_14px_rgba(13,92,82,0.3)] lg:hidden">
           <GraduationCap className="size-[18px]" />
         </div>
-        <div className="flex min-w-0 max-w-[52%] flex-col lg:max-w-none lg:flex-1">
+        <div className="flex min-w-0 max-w-[52%] min-[400px]:max-w-none min-[400px]:flex-1 flex-col lg:max-w-none lg:flex-1">
           <p className="truncate text-[15px] sm:text-[18px] font-semibold text-[#071f1c] leading-tight tracking-tight">
             Selamat datang kembali, {firstName}!
           </p>

@@ -543,9 +543,9 @@ export function AddPlacementDialog({
       <DialogContent
         showCloseButton={false}
         overlayClassName="bg-slate-900/60 backdrop-blur-sm supports-backdrop-filter:backdrop-blur-sm"
-        className="flex max-h-[calc(100dvh-10rem)] w-[calc(100%-2rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:w-full sm:max-w-4xl"
+        className="flex max-h-[calc(100dvh-2rem)] lg:max-h-[calc(100dvh-10rem)] w-[calc(100%-2rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:w-full sm:max-w-4xl"
       >
-        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-gradient-to-r from-[#5343b9] via-[#6c5dd3] to-[#6c5dd3] px-7 py-5 text-white">
+        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-gradient-to-r from-[#5343b9] via-[#6c5dd3] to-[#6c5dd3] px-4 py-4 text-white lg:px-7 lg:py-5">
           <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-white/10 blur-2xl" />
           <div className="relative z-10 flex items-center gap-3.5">
             <div className="flex size-11 items-center justify-center rounded-xl border border-white/20 bg-white/15 shadow-inner backdrop-blur-md">
@@ -576,7 +576,7 @@ export function AddPlacementDialog({
           </button>
         </div>
 
-        <div className="shrink-0 border-b border-slate-200/70 bg-[#f1f4f9] px-7 py-4">
+        <div className="shrink-0 border-b border-slate-200/70 bg-[#f1f4f9] px-4 py-3 lg:px-7 lg:py-4">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7c8495]">
               Metode Tindakan / Manajemen Data
@@ -708,7 +708,7 @@ export function AddPlacementDialog({
             <form
           id="add-placement-form"
           onSubmit={handleSubmit}
-          className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-7 text-[12px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-4 text-[12px] lg:p-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {mode === "delete" ? (
             editingId && selectedAssignment ? (
@@ -911,8 +911,8 @@ export function AddPlacementDialog({
         ) : null}
         </div>
 
-        <DialogFooter className="mx-0 mb-0 flex flex-row shrink-0 items-center justify-between gap-3 border-t border-slate-200/80 bg-slate-50 px-7 py-4">
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+        <DialogFooter className="mx-0 mb-0 flex flex-row shrink-0 items-center justify-end gap-3 border-t border-slate-200/80 bg-slate-50 px-4 py-3 lg:px-7 lg:py-4">
+          <div className="hidden items-center gap-1.5 text-[11px] text-slate-500 sm:flex">
             <Info className="size-4 shrink-0 text-[#5343b9]" />
             <span>
               {mode === "add"
@@ -971,7 +971,7 @@ export function AddPlacementDialog({
               </DialogDescription>
             </div>
           </div>
-          <DialogFooter className="flex justify-end gap-2 border-t border-[#c9c4d5]/60 bg-[#f8f9fc] px-6 py-4">
+          <DialogFooter className="flex justify-end gap-2 border-t border-[#c9c4d5]/60 bg-[#f8f9fc] px-4 py-3 lg:px-6 lg:py-4">
             <button
               type="button"
               onClick={() => respondConfirm(false)}

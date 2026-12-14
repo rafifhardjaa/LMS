@@ -79,7 +79,7 @@ export function PesertaTable({
         </div>
       ) : (
         <>
-        <div className="flex flex-col gap-2.5 p-3 sm:p-4 lg:hidden max-h-[308px] overflow-y-auto">
+        <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto overscroll-contain p-3 sm:p-4 lg:hidden">
           {students.map((student, index) => (
             <motion.div
               key={student.id}

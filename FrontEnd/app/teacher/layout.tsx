@@ -16,7 +16,7 @@ export default function GuruLayout({
   return (
     <div
       style={{ fontFamily: inter.style.fontFamily }}
-      className="teacher-scrollbar-hide min-h-screen bg-[#EBF0F5] text-[#0d1c2e] antialiased relative overflow-x-hidden"
+      className="teacher-scrollbar-hide min-h-dvh bg-[#EBF0F5] text-[#0d1c2e] antialiased relative overflow-x-hidden"
     >
       {/* Decorative ambient blobs */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -26,7 +26,7 @@ export default function GuruLayout({
       </div>
 
       <GuruSidebar />
-      <div className="min-h-screen flex flex-col relative z-10 lg:pl-64">
+      <div className="min-h-dvh flex flex-col relative z-10 lg:pl-64">
         <GuruTopbar />
         <main className="w-full flex-1 pt-16 px-4 pb-24 sm:px-6 lg:pb-6">
           {children}

@@ -170,7 +170,7 @@ export function ConversationList({
         </div>
       </div>
 
-      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-2">
+      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-none px-2 py-2">
         {filteredConversations.length === 0 ? (
           <div className="flex h-full min-h-52 flex-col items-center justify-center px-5 text-center">
             <Users className="size-8 text-[#CBD5E1]" />

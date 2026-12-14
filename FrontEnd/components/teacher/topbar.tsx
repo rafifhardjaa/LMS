@@ -33,7 +33,7 @@ export function GuruTopbar() {
 
   return (
     <header className="fixed left-0 right-0 top-0 z-40 h-16 border-b border-[#EBF0F5] bg-white/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-64">
-      <div className="flex h-16 items-center justify-start gap-4 px-4 sm:px-6 lg:justify-between">
+      <div className="flex h-16 items-center justify-start gap-4 px-4 min-[400px]:justify-between sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#b71422] text-white shadow-[0_4px_14px_rgba(183,20,34,0.3)]">
             <School className="size-[18px]" />

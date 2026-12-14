@@ -92,12 +92,12 @@ export function AuthPage({
   children: ReactNode;
 }) {
   return (
-    <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
-      <section className="order-2 lg:order-none lg:col-span-6">
+    <div className="grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-16">
+      <section className="order-1 lg:order-none lg:col-span-6">
         <div className="max-w-xl">{hero}</div>
       </section>
 
-      <section className="flex order-1 justify-center lg:order-none lg:col-span-6 lg:justify-end">
+      <section className="flex order-2 justify-center lg:order-none lg:col-span-6 lg:justify-end">
         <div className="w-full max-w-md rounded-3xl border border-[#f0e2c4] bg-[#fffaf0] p-5 text-slate-800 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.65)] sm:p-8">
           {children}
         </div>

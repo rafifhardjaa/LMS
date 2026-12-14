@@ -18,6 +18,7 @@ import { useAuthStore } from "@/lib/store/auth-store";
 import { CourseSidebar } from "@/components/teacher/modul-management/detail/course-sidebar";
 import { CourseInfoContent } from "@/components/teacher/modul-management/detail/course-info-content";
 import { PesertaTable } from "@/components/teacher/modul-management/detail/peserta-table";
+import { PertemuanPickerSheet } from "@/components/teacher/modul-management/detail/pertemuan-picker-sheet";
 import type { PendingFile } from "@/components/teacher/modul-management/detail/file-dropzone";
 import { StudentPertemuanContent } from "./student-pertemuan-content";
 
@@ -231,6 +232,7 @@ export function StudentCourseDetail({
       meetings.map((meeting) => ({
         label: `Pertemuan ${meeting.meetingNumber}`,
         date: moment(meeting.meetingDate, ["YYYY-MM-DD"]).format("DD-MM-YYYY"),
+        title: meeting.title,
       })),
     [meetings],
   );
@@ -475,7 +477,8 @@ export function StudentCourseDetail({
   const classLabel = course?.className || "-";
 
   return (
-    <div className="flex w-full flex-col gap-5 bg-transparent text-[#1E293B]">
+    // shortcut: 22rem = topbar + header modul + tabs + bottom nav; tune bila tinggi header berubah
+    <div className="flex w-full flex-col gap-5 bg-transparent text-[#1E293B] lg:min-h-0 min-h-[calc(100dvh-22rem)]">
       <AnimatePresence mode="wait">
         {error ? (
           <FadeIn key="error">
@@ -501,7 +504,7 @@ export function StudentCourseDetail({
             </div>
           </FadeIn>
         ) : course ? (
-          <div key="content" className="flex flex-col items-start gap-4 lg:flex-row">
+          <div key="content" className="flex min-h-0 w-full flex-1 flex-col items-start gap-4 lg:flex-row">
             <SlideIn direction="left" className="hidden w-full lg:block lg:w-72">
               <CourseSidebar
                 subjectName={course.subjectName}
@@ -515,8 +518,8 @@ export function StudentCourseDetail({
               />
             </SlideIn>
 
-            {/* shortcut: native select menggantikan picker bottom-sheet FigCraft; upgrade ke sheet bila pertemuan > 8 */}
-            <div className="flex w-full flex-col gap-3 lg:hidden">
+              {/* Picker sheet menggantikan native select; desktop tetap memakai sidebar */}
+              <div className="flex w-full flex-col gap-3 lg:hidden">
               <Link
                 href="/student/module-course"
                 className="inline-flex w-fit items-center rounded-full border border-[#cee8e1] bg-white px-3 py-1.5 text-[12px] font-bold text-[#0d5c52]"
@@ -546,31 +549,13 @@ export function StudentCourseDetail({
                 >
                   Info
                 </button>
-                <select
-                  aria-label="Pilih pertemuan"
+                <PertemuanPickerSheet
+                  meetings={sidebarMeetings}
                   value={selectedMeeting ? selectedKey : ""}
+                  onSelect={setSelectedKey}
                   disabled={meetings.length === 0}
-                  onChange={(event) => {
-                    if (event.target.value) setSelectedKey(event.target.value);
-                  }}
-                  className={`rounded-full border px-3 py-1.5 text-[12px] font-bold outline-none transition-colors ${
-                    selectedMeeting
-                      ? "border-transparent bg-[#0d5c52] text-white"
-                      : "border-[#cee8e1] bg-white text-[#536360]"
-                  } disabled:opacity-50`}
-                >
-                  <option value="" disabled>
-                    Pertemuan ▾
-                  </option>
-                  {meetings.map((meeting) => (
-                    <option
-                      key={meeting.id}
-                      value={`Pertemuan ${meeting.meetingNumber}`}
-                    >
-                      Pertemuan {meeting.meetingNumber}
-                    </option>
-                  ))}
-                </select>
+                  accent="student"
+                />
                 <button
                   type="button"
                   onClick={() => setSelectedKey("peserta")}
@@ -593,7 +578,12 @@ export function StudentCourseDetail({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-w-0 flex-1 flex-col"
+                className={`flex min-h-0 min-w-0 flex-col ${
+                  // shortcut: 22rem = topbar + header modul + tabs + bottom nav; setel bila header berubah
+                  selectedKey === "peserta"
+                    ? "h-[calc(100dvh-22rem)] flex-none lg:h-auto lg:flex-1"
+                    : "flex-1"
+                }`}
               >
                 {selectedKey === "info" ? (
                   <CourseInfoContent

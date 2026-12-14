@@ -84,7 +84,7 @@ export function EntityModal({
       aria-modal="true"
       aria-label={title}
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#eef0f5] bg-white p-6 shadow-[0_24px_60px_rgba(32,44,90,0.18)]">
+      <div className="max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#eef0f5] bg-white p-4 sm:p-6 shadow-[0_24px_60px_rgba(32,44,90,0.18)]">
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-lg font-bold text-[#181c20]">{title}</h2>

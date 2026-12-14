@@ -303,10 +303,10 @@ export function WaliKelasPlacementDialog({
       <DialogContent
         showCloseButton={false}
         overlayClassName="z-[80] bg-slate-900/40 backdrop-blur-sm"
-        className="z-[80] flex max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:w-full sm:max-w-5xl"
+        className="z-[80] flex max-h-[calc(100dvh-2rem)] lg:max-h-[calc(100dvh-4rem)] w-[calc(100%-2rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:w-full sm:max-w-5xl"
       >
         <FadeIn className="shrink-0">
-          <div className="relative flex items-start justify-between gap-3 overflow-hidden bg-gradient-to-r from-[#6c5dd3] via-indigo-600 to-indigo-700 px-6 py-5 text-white">
+          <div className="relative flex items-start justify-between gap-3 overflow-hidden bg-gradient-to-r from-[#6c5dd3] via-indigo-600 to-indigo-700 px-4 py-4 text-white lg:px-6 lg:py-5">
             <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-white/10 blur-2xl" />
             <SlideIn direction="left" className="relative z-10 min-w-0">
               <div className="flex items-start gap-3">
@@ -335,7 +335,7 @@ export function WaliKelasPlacementDialog({
           </div>
         </FadeIn>
 
-        <div className="shrink-0 border-b border-[#eceef3] bg-[#f8f9fc] px-6 py-4">
+        <div className="shrink-0 border-b border-[#eceef3] bg-[#f8f9fc] px-4 py-3 lg:px-6 lg:py-4">
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {modeOptions.map(({ value, title, description, icon: Icon, activeClassName, iconClassName }) => (
               <button
@@ -361,7 +361,7 @@ export function WaliKelasPlacementDialog({
         </div>
 
         <div className="grid min-h-0 flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="min-h-0 overflow-y-auto overscroll-contain p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="min-h-0 overflow-y-auto overscroll-contain p-4 lg:p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <div className="flex flex-col gap-5">
               {selectedClass ? (
                 <div className="rounded-xl border border-[#eef0f5] bg-[#f8f9fc] p-4">
@@ -485,7 +485,7 @@ export function WaliKelasPlacementDialog({
           </aside>
         </div>
 
-        <DialogFooter className="mx-0 mb-0 flex shrink-0 flex-row items-center justify-between gap-3 border-t border-[#eceef3] bg-[#f8f9fc] px-6 py-4">
+        <DialogFooter className="mx-0 mb-0 flex shrink-0 flex-row items-center justify-between gap-3 border-t border-[#eceef3] bg-[#f8f9fc] px-4 py-3 lg:px-6 lg:py-4">
           <button
             type="button"
             onClick={() => onOpenChange(false)}
@@ -549,7 +549,7 @@ export function WaliKelasPlacementDialog({
               </DialogDescription>
             </div>
           </div>
-          <DialogFooter className="flex justify-end gap-2 border-t border-[#c9c4d5]/60 bg-[#f8f9fc] px-6 py-4">
+          <DialogFooter className="flex justify-end gap-2 border-t border-[#c9c4d5]/60 bg-[#f8f9fc] px-4 py-3 lg:px-6 lg:py-4">
             <button
               type="button"
               onClick={() => respondConfirm(false)}

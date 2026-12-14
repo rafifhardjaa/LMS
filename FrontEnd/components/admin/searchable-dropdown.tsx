@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 
 export type JurusanOption = { value: string; label: string };
@@ -42,6 +42,8 @@ export function SearchableDropdown({
 }: SearchableDropdownProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [panelUp, setPanelUp] = useState(false);
+  const [listMaxHeight, setListMaxHeight] = useState<number | undefined>(undefined);
   const containerRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -63,6 +65,44 @@ export function SearchableDropdown({
     const timer = setTimeout(() => searchRef.current?.focus(), 50);
     return () => clearTimeout(timer);
   }, [open]);
+
+  // Panel absolute di dalam dialog; keyboard menyusutkan visual viewport tanpa
+  // mengubah layout viewport, jadi posisi & tinggi panel dihitung dari visual viewport.
+  const updatePlacement = useCallback(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const spaceBelow = viewportHeight - rect.bottom - 8;
+    const spaceAbove = rect.top - 8;
+    const nextUp = spaceBelow < 260 && spaceAbove > spaceBelow;
+    setPanelUp(nextUp);
+    const available = (nextUp ? spaceAbove : spaceBelow) - 56;
+    setListMaxHeight(Math.max(120, Math.min(224, available)));
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const el = containerRef.current;
+    el?.scrollIntoView({ block: "center", behavior: "smooth" });
+    updatePlacement();
+
+    const centerTimer = window.setTimeout(() => {
+      el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      updatePlacement();
+    }, 280);
+
+    const onViewportChange = () => updatePlacement();
+    window.addEventListener("resize", onViewportChange);
+    window.visualViewport?.addEventListener("resize", onViewportChange);
+    window.visualViewport?.addEventListener("scroll", onViewportChange);
+    return () => {
+      window.clearTimeout(centerTimer);
+      window.removeEventListener("resize", onViewportChange);
+      window.visualViewport?.removeEventListener("resize", onViewportChange);
+      window.visualViewport?.removeEventListener("scroll", onViewportChange);
+    };
+  }, [open, updatePlacement]);
 
   const toggle = (forced?: boolean) => {
     const next = forced ?? !open;
@@ -110,7 +150,11 @@ export function SearchableDropdown({
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 z-50 mt-2 space-y-2 rounded-2xl border border-[#eef0f5] bg-white p-2.5 shadow-[0_18px_40px_-12px_rgba(32,44,90,0.2),0_4px_12px_-4px_rgba(32,44,90,0.08)]">
+        <div
+          className={`absolute left-0 right-0 z-50 space-y-2 rounded-2xl border border-[#eef0f5] bg-white p-2.5 shadow-[0_18px_40px_-12px_rgba(32,44,90,0.2),0_4px_12px_-4px_rgba(32,44,90,0.08)] ${
+            panelUp ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
+        >
           <div className="relative">
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
               <Search className="size-4" />
@@ -126,7 +170,11 @@ export function SearchableDropdown({
             />
           </div>
 
-          <ul role="listbox" className="max-h-56 space-y-1 overflow-y-auto pr-1 text-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul
+            role="listbox"
+            style={listMaxHeight ? { maxHeight: listMaxHeight } : undefined}
+            className="max-h-56 space-y-1 overflow-y-auto pr-1 text-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
             {filtered.map((option) => {
               const active = option.value === value;
               return (

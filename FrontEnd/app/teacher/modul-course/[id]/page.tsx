@@ -19,6 +19,7 @@ import type {
 import { CourseSidebar } from "@/components/teacher/modul-management/detail/course-sidebar";
 import { CourseInfoContent } from "@/components/teacher/modul-management/detail/course-info-content";
 import { PesertaTable } from "@/components/teacher/modul-management/detail/peserta-table";
+import { PertemuanPickerSheet } from "@/components/teacher/modul-management/detail/pertemuan-picker-sheet";
 import { PertemuanContent } from "@/components/teacher/modul-management/detail/pertemuan-content";
 import {
   EMPTY_UPLOAD_FILES,
@@ -277,6 +278,7 @@ export default function ModulCourseDetailPage() {
         ? meetings.map((meeting) => ({
             label: `Pertemuan ${meeting.meetingNumber}`,
             date: moment(meeting.meetingDate, ["YYYY-MM-DD"]).format("DD-MM-YYYY"),
+            title: meeting.title,
           }))
         : fallbackMeetings.map((meeting) => ({
             label: meeting.label,
@@ -666,7 +668,8 @@ export default function ModulCourseDetailPage() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-5 bg-[#EBF0F5] text-[#1E293B]">
+    // shortcut: 17rem = topbar + header modul + bottom nav; tune bila tinggi header berubah
+    <div className="flex w-full flex-col gap-5 bg-[#EBF0F5] text-[#1E293B] lg:min-h-0 min-h-[calc(100dvh-17rem)]">
       <AnimatePresence mode="wait">
         {error ? (
           <FadeIn key="error">
@@ -692,7 +695,7 @@ export default function ModulCourseDetailPage() {
             </div>
           </FadeIn>
         ) : course ? (
-          <div key="content" className="flex flex-col items-start gap-4 lg:flex-row">
+          <div key="content" className="flex min-h-0 w-full flex-1 flex-col items-start gap-4 lg:flex-row">
             <SlideIn direction="left" className="hidden w-full lg:block lg:w-72">
               <CourseSidebar
                 subjectName={course.subjectName}
@@ -705,7 +708,7 @@ export default function ModulCourseDetailPage() {
               />
             </SlideIn>
 
-            {/* shortcut: native select menggantikan sidebar/picker mobile; upgrade ke sheet bila pertemuan > 8 */}
+            {/* Picker sheet menggantikan native select; desktop tetap memakai sidebar */}
             <div className="flex w-full flex-col gap-3 lg:hidden">
               <Link
                 href="/teacher/modul-course"
@@ -736,31 +739,12 @@ export default function ModulCourseDetailPage() {
                 >
                   Info
                 </button>
-                <select
-                  aria-label="Pilih pertemuan"
+                <PertemuanPickerSheet
+                  meetings={sidebarMeetings}
                   value={selectedMeeting ? selectedKey : ""}
+                  onSelect={setSelectedKey}
                   disabled={meetings.length === 0}
-                  onChange={(event) => {
-                    if (event.target.value) setSelectedKey(event.target.value);
-                  }}
-                  className={`rounded-full border px-3 py-1.5 text-[12px] font-bold outline-none transition-colors ${
-                    selectedMeeting
-                      ? "border-transparent bg-[#b71422] text-white"
-                      : "border-[#E2E8F0] bg-white text-[#475569]"
-                  } disabled:opacity-50`}
-                >
-                  <option value="" disabled>
-                    Pertemuan ▾
-                  </option>
-                  {meetings.map((meeting) => (
-                    <option
-                      key={meeting.id}
-                      value={`Pertemuan ${meeting.meetingNumber}`}
-                    >
-                      Pertemuan {meeting.meetingNumber}
-                    </option>
-                  ))}
-                </select>
+                />
                 <button
                   type="button"
                   onClick={() => setSelectedKey("peserta")}
@@ -783,7 +767,12 @@ export default function ModulCourseDetailPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-w-0 flex-1 flex-col"
+                className={`flex min-h-0 min-w-0 flex-col ${
+                  // shortcut: 17rem = topbar + header modul + tabs + bottom nav; setel bila header berubah
+                  selectedKey === "peserta"
+                    ? "h-[calc(100dvh-17rem)] flex-none lg:h-auto lg:flex-1"
+                    : "flex-1"
+                }`}
               >
                 {selectedKey === "info" ? (
                   <CourseInfoContent

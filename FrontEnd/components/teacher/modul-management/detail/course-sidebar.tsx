@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 export type MeetingListItem = {
   label: string;
   date: string;
+  title?: string;
 };
 
 type Accent = "teacher" | "student";

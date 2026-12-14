@@ -355,10 +355,10 @@ export function AddScheduleDialog({
       <DialogContent
         showCloseButton={false}
         overlayClassName="bg-slate-900/60 backdrop-blur-sm supports-backdrop-filter:backdrop-blur-sm"
-        className="flex max-h-[calc(100dvh-10rem)] w-[calc(100%-2rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:w-full sm:max-w-4xl"
+        className="flex max-h-[calc(100dvh-2rem)] lg:max-h-[calc(100dvh-10rem)] w-[calc(100%-2rem)] max-w-4xl flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:w-full sm:max-w-4xl"
       >
         {/* Header gradient — sesuai design */}
-        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-gradient-to-r from-[#6c5dd3] via-indigo-600 to-indigo-700 px-7 py-5 text-white">
+        <div className="relative flex shrink-0 items-center justify-between overflow-hidden bg-gradient-to-r from-[#6c5dd3] via-indigo-600 to-indigo-700 px-4 py-4 text-white lg:px-7 lg:py-5">
           <div className="pointer-events-none absolute -right-12 -top-12 size-40 rounded-full bg-white/10 blur-2xl" />
           <div className="relative z-10 flex items-center gap-3.5">
             <div className="flex size-11 items-center justify-center rounded-xl border border-white/20 bg-white/15 shadow-inner backdrop-blur-md">
@@ -384,7 +384,7 @@ export function AddScheduleDialog({
         </div>
 
         {/* Mode bar */}
-        <div className="shrink-0 border-b border-slate-200/70 bg-[#f1f4f9] px-7 py-4">
+        <div className="shrink-0 border-b border-slate-200/70 bg-[#f1f4f9] px-4 py-3 lg:px-7 lg:py-4">
           <div className="rounded-2xl border border-slate-200/70 bg-white p-3">
             <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7c8495]">
               Metode Tindakan / Manajemen Data
@@ -503,7 +503,7 @@ export function AddScheduleDialog({
             <form
               id="add-schedule-form"
               onSubmit={handleSubmit}
-              className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-7 text-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain p-4 text-xs lg:p-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
           {mode === "delete" ? null : (
             <>
@@ -521,7 +521,7 @@ export function AddScheduleDialog({
               <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#e5deff] text-xs font-bold text-[#4331a8]">1</span>
               <h3 className="text-sm font-bold text-[#181c20]">Sesi Waktu &amp; Alokasi Durasi</h3>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="flex items-center text-xs font-semibold text-[#181c20]">Hari <span className="text-[#c0262d]">*</span></label>
                 <SearchableDropdown value={form.hari} onChange={(v) => setForm((p) => ({ ...p, hari: v }))} options={hariOptions} label="Pilih hari" textClassName="text-[#64748B]" />
@@ -608,7 +608,7 @@ export function AddScheduleDialog({
                     <label className="text-[11px] font-bold text-[#181c20]">Sub Grade (A,B,C,D)</label>
                     <SearchableDropdown value={filterSubGrade === "Semua Sub Grade" ? "" : filterSubGrade} onChange={handleFilterSubGradeChange} options={filterSubGradeOptions} label={loadingSchedules ? "Memuat data jadwal..." : filterJurusan === "Semua Jurusan" ? "Pilih jurusan terlebih dahulu" : "Pilih sub grade terlebih dahulu"} disabled={loadingSchedules || !jurusanChosen} textClassName="text-[#64748B]" />
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[11px] font-bold text-[#181c20]">Hari</label>
                       <SearchableDropdown value={filterHari === "Semua Hari" ? "" : filterHari} onChange={handleFilterHariChange} options={filterHariOptions} label={loadingSchedules ? "Memuat data jadwal..." : filterSubGrade === "Semua Sub Grade" ? "Pilih sub grade terlebih dahulu" : "Pilih hari terlebih dahulu"} disabled={loadingSchedules || !subGradeChosen} textClassName="text-[#64748B]" />
@@ -679,7 +679,7 @@ export function AddScheduleDialog({
           ) : null}
         </div>
 
-        <DialogFooter className="mx-0 mb-0 flex flex-row shrink-0 items-center justify-between gap-3 border-t border-slate-200/80 bg-slate-50 px-7 py-4">
+        <DialogFooter className="mx-0 mb-0 flex flex-row shrink-0 items-center justify-end gap-3 border-t border-slate-200/80 bg-slate-50 px-4 py-3 lg:px-7 lg:py-4">
         <div className="flex w-full items-center justify-between gap-3 sm:w-auto">
           {mode === "edit" && editingId ? (
             <p className="mr-auto hidden text-[11px] font-medium sm:block">{isDirty ? "Ada perubahan belum disimpan" : "Belum ada perubahan"}</p>
@@ -720,7 +720,7 @@ export function AddScheduleDialog({
             <DialogDescription className="mt-1 text-sm leading-6 text-[#787584]">{confirmMessage}</DialogDescription>
           </div>
         </div>
-        <DialogFooter className="border-t border-[#c9c4d5]/60 bg-[#f8f9fc] px-6 py-4 flex justify-end gap-2">
+        <DialogFooter className="border-t border-[#c9c4d5]/60 bg-[#f8f9fc] px-4 py-3 lg:px-6 lg:py-4 flex justify-end gap-2">
           <button type="button" onClick={() => respondConfirm(false)} className="flex items-center justify-center gap-1.5 rounded-xl border border-[#c9c4d5]/60 bg-white px-4 py-2.5 text-sm font-semibold text-[#4e566c] transition-all hover:bg-[#eceef3] active:bg-[#d9d3f0]">Batal</button>
           <button type="button" onClick={() => respondConfirm(true)} className="flex items-center justify-center gap-1.5 rounded-xl bg-[#ba1a1a] px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-red-900/20 transition-all hover:bg-[#93000a] active:bg-[#7a0008]">Ya, Hapus</button>
         </DialogFooter>
